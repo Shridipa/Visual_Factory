@@ -1,0 +1,16 @@
+{
+  "dataset": "pilot",
+  "version": "1.0.0",
+  "base_seed": 20261124,
+  "per_cell": 10,
+  "max_attempts_per_task": 60,
+  "task_types": [
+    "shortest_route",
+    "blocked_door",
+    "critical_door",
+    "reachable_rooms",
+    "one_way_doors",
+    "multi_floor"
+  ],
+  "difficulties": [1, 2, 3]
+}
