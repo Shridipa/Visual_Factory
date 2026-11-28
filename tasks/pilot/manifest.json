@@ -1,9 +1,9 @@
 {
   "artifacts": [
     {
-      "bytes": 1214396,
+      "bytes": 1211458,
       "path": "tasks.jsonl",
-      "sha256": "8c75324ba77ac6a9f18bb28ed1c7f87315ea3d635db914d93e895130df07c4b4"
+      "sha256": "46101c77a0bd8d582823ff9c76b00d058864b03010b907cb3b953f69e4c78e47"
     },
     {
       "bytes": 0,
@@ -11,14 +11,14 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "bytes": 1417,
+      "bytes": 5028,
       "path": "candidate_rejections.jsonl",
-      "sha256": "0c19bfa7be5f2192300e6a14bd9f7fd2ed11afd7384fab188389f978847d86df"
+      "sha256": "24e19f2fb462979cd2ccdf14be39658a2723bf10f19e039cebec05db77d8a991"
     },
     {
-      "bytes": 6130,
+      "bytes": 6332,
       "path": "review_queue.jsonl",
-      "sha256": "44898af811d2657a4a77a2a5e861ae758798aa840d55178306cf6b05773514e1"
+      "sha256": "7ab4fd2ad321ab1c2f64cd206b97111ed8ead13966ab30bf2ada9450160affa5"
     }
   ],
   "counts": {
@@ -151,20 +151,20 @@
         "mean_rooms": 6.67
       },
       "d2": {
-        "mean_blocked": 0.83,
+        "mean_blocked": 0.67,
         "mean_doors": 11.83,
         "mean_floors": 1.17,
         "mean_rooms": 9.5
       },
       "d3": {
-        "mean_blocked": 1.5,
-        "mean_doors": 18.33,
+        "mean_blocked": 1.33,
+        "mean_doors": 18.0,
         "mean_floors": 1.33,
         "mean_rooms": 13.33
       }
     }
   },
-  "generated_at": "2026-11-24T14:17:28+00:00",
+  "generated_at": "2026-11-24T19:50:28+00:00",
   "generator_version": "1.0.0",
   "spec_version": "1.0.0",
   "version": "1.0.0"

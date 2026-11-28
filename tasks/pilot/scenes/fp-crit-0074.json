@@ -184,24 +184,9 @@
       "state": "open"
     },
     {
-      "a_room": "F0-A",
+      "a_room": "F0-G",
       "anchor": [
-        2.5,
-        17.0
-      ],
-      "b_anchor": null,
-      "b_room": "F0-G",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D11",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
-      "a_room": "F0-I",
-      "anchor": [
-        30.0,
+        0.0,
         19.5
       ],
       "b_anchor": null,
@@ -209,7 +194,7 @@
       "direction": "both",
       "exit_label": "E1",
       "floor": 0,
-      "id": "D12",
+      "id": "D11",
       "kind": "exit",
       "state": "open"
     }
@@ -229,7 +214,7 @@
     "contrast": 0.95,
     "difficulty": 2,
     "distractors": 3,
-    "extra_doors": 3,
+    "extra_doors": 2,
     "extra_stairs": 0,
     "floors": 1,
     "grid_height": 22,

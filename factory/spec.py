@@ -1,80 +1,36 @@
-"""Scene specification: the single source of truth for a generated task.
-
-Every artefact produced by the factory (rendered image, question, ground-truth
-answer, validation record) is derived from a :class:`SceneSpec`. The
-specification encodes the floor-plan geometry, the traversable connections, the
-task's semantic query and the difficulty knobs that produced it.
-
-Design rules enforced here (see ``docs/ML_ARCHITECTURE.md``):
-
-* A door that is drawn must correspond to a valid graph connection, and every
-  connection must have a visual representation. Doors carry an explicit anchor
-  point and, for internal doors, that anchor must lie on the wall the two rooms
-  actually share.
-* Rooms on different floors are *never* connected by coordinate coincidence,
-  only by an explicit staircase door.
-* Identifiers and labels are unique, so a question can name a room unambiguously.
-"""
-
 from __future__ import annotations
 
+import re
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 SPEC_VERSION = "1.0.0"
-GENERATOR_VERSION = "1.0.0"
-
+GENERATOR_VERSION = "2.0.0"
 EPS = 1e-9
+_RESERVED_NAMESPACE_RE = re.compile(r"^(?:D|E|S)\d+$", re.IGNORECASE)
 
-TaskType = Literal[
-    "shortest_route",
-    "blocked_door",
-    "critical_door",
-    "reachable_rooms",
-    "one_way_doors",
-    "multi_floor",
-]
-
-TASK_TYPES: tuple[str, ...] = (
-    "shortest_route",
-    "blocked_door",
-    "critical_door",
-    "reachable_rooms",
-    "one_way_doors",
-    "multi_floor",
-)
-
-TASK_PREFIX: dict[str, str] = {
-    "shortest_route": "route",
-    "blocked_door": "block",
-    "critical_door": "crit",
-    "reachable_rooms": "reach",
-    "one_way_doors": "oneway",
-    "multi_floor": "multi",
-}
+TaskType = Literal["shortest_route", "blocked_door", "critical_door", "reachable_rooms", "one_way_doors", "multi_floor"]
+TASK_TYPES: tuple[str, ...] = ("shortest_route", "blocked_door", "critical_door", "reachable_rooms", "one_way_doors", "multi_floor")
+TASK_PREFIX: dict[str, str] = {"shortest_route": "route", "blocked_door": "block", "critical_door": "crit", "reachable_rooms": "reach", "one_way_doors": "oneway", "multi_floor": "multi"}
 
 
 class SceneValidationError(ValueError):
-    """Raised when a scene specification violates the scene contract."""
+    pass
 
 
-class FloorPlan(BaseModel):
-    """One floor of the building: an index plus the logical grid it lives on."""
-
+class _StrictModel(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
+
+class FloorPlan(_StrictModel):
     index: int = Field(ge=0)
     label: str = Field(min_length=1)
     grid_width: int = Field(ge=8)
     grid_height: int = Field(ge=8)
 
 
-class Room(BaseModel):
-    """Axis-aligned rectangular room expressed in floor-grid cells."""
-
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
+class Room(_StrictModel):
     id: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
     label: str = Field(min_length=1, max_length=4)
     floor: int = Field(ge=0)
@@ -101,17 +57,10 @@ class Room(BaseModel):
 
     def contains(self, point: tuple[float, float], margin: float = 0.0) -> bool:
         px, py = point
-        return (
-            self.x0 + margin - EPS <= px <= self.x1 - margin + EPS
-            and self.y0 + margin - EPS <= py <= self.y1 - margin + EPS
-        )
+        return self.x0 + margin - EPS <= px <= self.x1 - margin + EPS and self.y0 + margin - EPS <= py <= self.y1 - margin + EPS
 
 
-class Distractor(BaseModel):
-    """Labelled object drawn inside a room. Never a room, never traversable."""
-
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
+class Distractor(_StrictModel):
     id: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
     label: str = Field(min_length=1, max_length=18)
     room_id: str
@@ -119,20 +68,7 @@ class Distractor(BaseModel):
     label_rotation: int = Field(default=0, ge=0, le=90)
 
 
-class Door(BaseModel):
-    """A physical opening.
-
-    ``kind``
-        * ``internal`` -- between two rooms on the same floor.
-        * ``exit``     -- between a room and the outside world (emergency exit).
-        * ``stair``    -- a staircase between rooms on adjacent floors.
-
-    ``direction`` is ``both`` for an ordinary door. ``a_to_b`` / ``b_to_a``
-    encode a one-way door; the rendered arrow must agree with this field.
-    """
-
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
+class Door(_StrictModel):
     id: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
     floor: int = Field(ge=0)
     kind: Literal["internal", "exit", "stair"]
@@ -150,11 +86,10 @@ class Door(BaseModel):
 
     @property
     def cell_key(self) -> tuple[int, float, float]:
-        """Approximate grid cell of the anchor, used for overlap checks."""
         return (self.floor, round(self.anchor[0] * 2) / 2, round(self.anchor[1] * 2) / 2)
 
     @model_validator(mode="after")
-    def _kind_consistency(self) -> "Door":
+    def _kind_consistency(self) -> Door:
         if self.kind == "exit":
             if self.b_room is not None:
                 raise ValueError(f"{self.id}: exit door must not have a b_room")
@@ -174,11 +109,7 @@ class Door(BaseModel):
         return self
 
 
-class SceneSpec(BaseModel):
-    """Complete, validated description of one floor-plan scene."""
-
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
+class SceneSpec(_StrictModel):
     scene_id: str = Field(pattern=r"^[A-Za-z0-9_-]+$")
     task_type: TaskType
     seed: int
@@ -194,13 +125,12 @@ class SceneSpec(BaseModel):
     notes: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def _validate_contract(self) -> "SceneSpec":
+    def _validate_contract(self) -> SceneSpec:
         problems = scene_problems(self)
         if problems:
             raise ValueError("; ".join(problems[:12]))
         return self
 
-    # -- convenience accessors (pure lookups, no semantics) ------------------
     @property
     def floors_map(self) -> dict[int, FloorPlan]:
         return {floor.index: floor for floor in self.floors}
@@ -240,17 +170,7 @@ class SceneSpec(BaseModel):
         return self.rooms_map[room_id].label
 
 
-# --------------------------------------------------------------------------
-# Geometry helpers (shared by the generators, the renderer and validation)
-# --------------------------------------------------------------------------
 def shared_wall(a: Room, b: Room) -> tuple[str, float, float, float] | None:
-    """Return the wall shared by two rooms.
-
-    Result is ``("v", x, y_lo, y_hi)`` for a vertical wall or
-    ``("h", y, x_lo, x_hi)`` for a horizontal one, or ``None`` if the rooms do
-    not share a wall of positive length on the same floor.
-    """
-
     if a.floor != b.floor:
         return None
     if abs(a.x1 - b.x0) < EPS or abs(b.x1 - a.x0) < EPS:
@@ -267,18 +187,12 @@ def shared_wall(a: Room, b: Room) -> tuple[str, float, float, float] | None:
 
 
 def anchor_on_wall(wall: tuple[str, float, float, float], anchor: tuple[float, float]) -> bool:
-    """True when ``anchor`` lies on the given wall segment."""
-
     kind, coord, lo, hi = wall
     ax, ay = anchor
-    if kind == "v":
-        return abs(ax - coord) < EPS and lo - EPS <= ay <= hi + EPS
-    return abs(ay - coord) < EPS and lo - EPS <= ax <= hi + EPS
+    return (abs(ax - coord) < EPS and lo - EPS <= ay <= hi + EPS) if kind == "v" else (abs(ay - coord) < EPS and lo - EPS <= ax <= hi + EPS)
 
 
 def outer_walls(room: Room, floor: FloorPlan) -> list[tuple[str, float, float, float]]:
-    """Outer boundary segments of ``room`` that coincide with the floor border."""
-
     walls: list[tuple[str, float, float, float]] = []
     if abs(room.x0) < EPS:
         walls.append(("v", 0.0, room.y0, room.y1))
@@ -296,8 +210,6 @@ def _rect_overlap(a: Room, b: Room) -> bool:
 
 
 def scene_problems(spec: SceneSpec) -> list[str]:
-    """Return every structural problem found in ``spec`` (empty means valid)."""
-
     problems: list[str] = []
     floors = spec.floors_map
     if len(floors) != len(spec.floors):
@@ -312,7 +224,9 @@ def scene_problems(spec: SceneSpec) -> list[str]:
     if len(set(labels)) != len(labels):
         problems.append("duplicate room labels (questions would be ambiguous)")
 
+    by_floor: dict[int, list[Room]] = {}
     for room in spec.rooms:
+        by_floor.setdefault(room.floor, []).append(room)
         floor = floors.get(room.floor)
         if floor is None:
             problems.append(f"room {room.id} references unknown floor {room.floor}")
@@ -324,9 +238,6 @@ def scene_problems(spec: SceneSpec) -> list[str]:
         if room.x1 > floor.grid_width + EPS or room.y1 > floor.grid_height + EPS:
             problems.append(f"room {room.id} exceeds grid {floor.grid_width}x{floor.grid_height}")
 
-    by_floor: dict[int, list[Room]] = {}
-    for room in spec.rooms:
-        by_floor.setdefault(room.floor, []).append(room)
     for floor_index, floor_rooms in by_floor.items():
         for i, a in enumerate(floor_rooms):
             for b in floor_rooms[i + 1 :]:
@@ -334,7 +245,6 @@ def scene_problems(spec: SceneSpec) -> list[str]:
                     problems.append(f"rooms {a.id} and {b.id} overlap on floor {floor_index}")
 
     room_lookup = spec.rooms_map
-    floor_lookup = floors
     door_ids = [door.id for door in spec.doors]
     if len(set(door_ids)) != len(door_ids):
         problems.append("duplicate door ids")
@@ -348,10 +258,8 @@ def scene_problems(spec: SceneSpec) -> list[str]:
         if door.kind == "exit":
             exit_labels.append(door.exit_label or "")
             room = room_lookup[door.a_room]
-            floor = floor_lookup.get(room.floor)
-            if floor is None:
-                continue
-            if not any(anchor_on_wall(wall, door.anchor) for wall in outer_walls(room, floor)):
+            floor = floors.get(room.floor)
+            if floor is not None and not any(anchor_on_wall(wall, door.anchor) for wall in outer_walls(room, floor)):
                 problems.append(f"exit {door.exit_label} is not on an outer wall of {room.id}")
             continue
 
@@ -359,8 +267,7 @@ def scene_problems(spec: SceneSpec) -> list[str]:
         if door.b_room not in room_lookup:
             problems.append(f"door {door.id} references unknown room {door.b_room}")
             continue
-        a = room_lookup[door.a_room]
-        b = room_lookup[door.b_room]
+        a, b = room_lookup[door.a_room], room_lookup[door.b_room]
         if a.id == b.id:
             problems.append(f"door {door.id} connects {a.id} to itself")
         if door.kind == "internal":
@@ -391,7 +298,6 @@ def scene_problems(spec: SceneSpec) -> list[str]:
         problems.append("scene has no emergency exit")
     if len(exit_labels) > 2:
         problems.append("at most two exits are supported by the question contract")
-
     if spec.entry_room not in room_lookup:
         problems.append(f"entry room {spec.entry_room} does not exist")
 
@@ -399,41 +305,52 @@ def scene_problems(spec: SceneSpec) -> list[str]:
         room = room_lookup.get(distractor.room_id)
         if room is None:
             problems.append(f"distractor {distractor.id} references unknown room")
-            continue
-        if not room.contains(distractor.anchor, margin=0.1):
+        elif not room.contains(distractor.anchor, margin=0.1):
             problems.append(f"distractor {distractor.id} is outside {room.id}")
 
     return problems
 
 
-def validate_scene_dict(data: dict[str, Any]) -> SceneSpec:
-    """Validate a raw dict, converting pydantic errors into a clear exception."""
+def distractor_namespace_problems(spec: SceneSpec) -> list[str]:
+    problems: list[str] = []
+    door_ids = {d.id.upper() for d in spec.doors}
+    room_labels = {r.label.upper() for r in spec.rooms}
+    for dist in spec.distractors:
+        for field_name, value in (("id", dist.id), ("label", dist.label)):
+            norm = value.strip().upper()
+            if _RESERVED_NAMESPACE_RE.match(norm):
+                problems.append(f"distractor {dist.id} {field_name}={value!r} collides with reserved D#/E#/S# namespace")
+            elif norm in door_ids:
+                problems.append(f"distractor {dist.id} {field_name}={value!r} matches a door id")
+            elif norm in room_labels:
+                problems.append(f"distractor {dist.id} {field_name}={value!r} matches a room label")
+    return problems
 
+
+def validate_scene_dict(data: dict[str, Any]) -> SceneSpec:
     try:
         return SceneSpec.model_validate(data)
-    except ValidationError as exc:  # pragma: no cover - passthrough formatting
+    except ValidationError as exc:
         raise SceneValidationError(str(exc)) from exc
 
 
-# --------------------------------------------------------------------------
-# Task queries
-# --------------------------------------------------------------------------
-class QueryBase(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
+class QueryBase(_StrictModel):
     start_room: str
 
 
-class ShortestRouteQuery(QueryBase):
+class _ExitQuery(QueryBase):
     exit_label: str
 
 
-class BlockedDoorQuery(QueryBase):
-    exit_label: str
+class ShortestRouteQuery(_ExitQuery):
+    pass
+
+
+class BlockedDoorQuery(_ExitQuery):
     door_id: str
 
 
-class CriticalDoorQuery(QueryBase):
-    exit_label: str
+class CriticalDoorQuery(_ExitQuery):
     mode: Literal["count", "label"] = "count"
 
 
@@ -441,12 +358,12 @@ class ReachableRoomsQuery(QueryBase):
     max_transitions: int = Field(ge=0)
 
 
-class OneWayQuery(QueryBase):
-    exit_label: str
+class OneWayQuery(_ExitQuery):
+    pass
 
 
-class MultiFloorQuery(QueryBase):
-    exit_label: str
+class MultiFloorQuery(_ExitQuery):
+    pass
 
 
 QUERY_MODELS: dict[str, type[QueryBase]] = {
@@ -460,13 +377,10 @@ QUERY_MODELS: dict[str, type[QueryBase]] = {
 
 
 def parse_query(task_type: str, query: dict[str, Any]) -> QueryBase:
-    model = QUERY_MODELS[task_type]
-    return model.model_validate(query)
+    return QUERY_MODELS[task_type].model_validate(query)
 
 
 def query_problems(spec: SceneSpec, task_type: str, query: dict[str, Any]) -> list[str]:
-    """Semantic checks tying a query to its scene."""
-
     problems: list[str] = []
     try:
         parsed = parse_query(task_type, query)
@@ -492,14 +406,9 @@ def query_problems(spec: SceneSpec, task_type: str, query: dict[str, Any]) -> li
         elif door.state != "open":
             problems.append("hypothetical closure must target a currently open door")
 
-    if task_type == "reachable_rooms":
-        assert isinstance(parsed, ReachableRoomsQuery)
-        if parsed.max_transitions > len(spec.rooms):
-            problems.append("max_transitions exceeds the number of rooms")
-
-    if task_type == "critical_door":
-        assert isinstance(parsed, CriticalDoorQuery)
-        if spec.task_type != "critical_door":
-            problems.append("scene task type mismatch")
+    if isinstance(parsed, ReachableRoomsQuery) and parsed.max_transitions > len(spec.rooms):
+        problems.append("max_transitions exceeds the number of rooms")
+    if isinstance(parsed, CriticalDoorQuery) and spec.task_type != "critical_door":
+        problems.append("scene task type mismatch")
 
     return problems

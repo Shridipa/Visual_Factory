@@ -3,13 +3,13 @@
   "distractors": [
     {
       "anchor": [
-        30.63690232311793,
-        13.568109563076002
+        1.4884562504519459,
+        21.584925962844796
       ],
       "id": "OBJ1",
-      "label": "C1",
+      "label": "P1",
       "label_rotation": 0,
-      "room_id": "F0-L"
+      "room_id": "F0-C"
     },
     {
       "anchor": [
@@ -81,7 +81,7 @@
       "floor": 0,
       "id": "D2",
       "kind": "internal",
-      "state": "blocked"
+      "state": "open"
     },
     {
       "a_room": "F0-D",
@@ -126,7 +126,7 @@
       "floor": 0,
       "id": "D5",
       "kind": "internal",
-      "state": "blocked"
+      "state": "open"
     },
     {
       "a_room": "F0-H",
@@ -261,7 +261,7 @@
       "floor": 0,
       "id": "D14",
       "kind": "internal",
-      "state": "open"
+      "state": "blocked"
     },
     {
       "a_room": "F0-L",
@@ -276,7 +276,7 @@
       "floor": 0,
       "id": "D15",
       "kind": "internal",
-      "state": "open"
+      "state": "blocked"
     },
     {
       "a_room": "F0-I",
@@ -294,37 +294,22 @@
       "state": "open"
     },
     {
-      "a_room": "F0-D",
+      "a_room": "F0-B",
       "anchor": [
-        9.0,
-        14.5
-      ],
-      "b_anchor": null,
-      "b_room": "F0-G",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D17",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
-      "a_room": "F0-L",
-      "anchor": [
-        36.0,
-        2.5
+        0.0,
+        11.5
       ],
       "b_anchor": null,
       "b_room": null,
       "direction": "both",
       "exit_label": "E1",
       "floor": 0,
-      "id": "D18",
+      "id": "D17",
       "kind": "exit",
       "state": "open"
     }
   ],
-  "entry_room": "F0-B",
+  "entry_room": "F0-C",
   "floors": [
     {
       "grid_height": 26,
@@ -339,7 +324,7 @@
     "contrast": 0.9,
     "difficulty": 3,
     "distractors": 5,
-    "extra_doors": 5,
+    "extra_doors": 4,
     "extra_stairs": 1,
     "floors": 1,
     "grid_height": 26,

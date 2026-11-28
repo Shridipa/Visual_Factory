@@ -281,50 +281,20 @@
     {
       "a_room": "F0-K",
       "anchor": [
-        33.5,
-        20.0
-      ],
-      "b_anchor": null,
-      "b_room": "F0-M",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D16",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
-      "a_room": "F0-L",
-      "anchor": [
-        30.0,
-        21.5
-      ],
-      "b_anchor": null,
-      "b_room": "F0-M",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D17",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
-      "a_room": "F0-H",
-      "anchor": [
-        23.5,
-        26.0
+        36.0,
+        14.5
       ],
       "b_anchor": null,
       "b_room": null,
       "direction": "both",
       "exit_label": "E1",
       "floor": 0,
-      "id": "D18",
+      "id": "D16",
       "kind": "exit",
       "state": "open"
     }
   ],
-  "entry_room": "F0-L",
+  "entry_room": "F0-D",
   "floors": [
     {
       "grid_height": 26,
@@ -339,7 +309,7 @@
     "contrast": 0.9,
     "difficulty": 3,
     "distractors": 5,
-    "extra_doors": 5,
+    "extra_doors": 3,
     "extra_stairs": 1,
     "floors": 1,
     "grid_height": 26,

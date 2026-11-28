@@ -128,7 +128,7 @@ def test_difficulty_knobs_scale_reasoning_complexity() -> None:
 
 def test_task_overrides_win_over_level_defaults() -> None:
     knobs = resolve_knobs("blocked_door", 1, CONFIG)
-    assert knobs["extra_doors"] == 2  # redundant doors are required for the Yes/No split
+    assert knobs["extra_doors"] == 1  # calibrated redundant door for balanced Yes/No split
     assert knobs["one_way"] == 0
 
 

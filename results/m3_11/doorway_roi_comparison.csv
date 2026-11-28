@@ -1,0 +1,7 @@
+method,door_count,door_id_acc,blocked_tp,blocked_fp,blocked_fn,blocked_precision,blocked_recall,blocked_f1,blocked_uncertain,horiz_d3_open_count,horiz_d3_blocked_fp,oneway_tp,oneway_fp,oneway_fn,oneway_precision,oneway_recall,oneway_f1,oneway_uncertain,mean_latency_ms
+nearest_3x,169,1.0,41,28,1,0.5942,0.9762,0.7387,0,36,28,50,2,0,0.9615,1.0,0.9804,0,1177.62
+bicubic_3x,169,1.0,42,0,0,1.0,1.0,1.0,0,36,0,50,2,0,0.9615,1.0,0.9804,0,1168.3
+lanczos_3x,169,1.0,42,0,0,1.0,1.0,1.0,0,36,0,50,2,0,0.9615,1.0,0.9804,0,1167.47
+original_1x,169,1.0,42,0,0,1.0,1.0,1.0,0,36,0,50,2,0,0.9615,1.0,0.9804,0,1164.83
+separated_roi_raw_vlm,169,1.0,42,0,0,1.0,1.0,1.0,0,36,0,50,0,0,1.0,1.0,1.0,0,2661.64
+separated_roi_evidence_gated,169,1.0,42,0,0,1.0,1.0,1.0,0,36,0,50,0,0,1.0,1.0,1.0,0,2661.64

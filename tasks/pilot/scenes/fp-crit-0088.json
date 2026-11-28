@@ -3,13 +3,13 @@
   "distractors": [
     {
       "anchor": [
-        29.833647749524676,
-        15.662246160585928
+        1.6789074698719046,
+        21.706533530231447
       ],
       "id": "OBJ1",
-      "label": "C1",
-      "label_rotation": 0,
-      "room_id": "F0-K"
+      "label": "B1",
+      "label_rotation": 90,
+      "room_id": "F0-A"
     },
     {
       "anchor": [
@@ -33,23 +33,23 @@
     },
     {
       "anchor": [
-        22.175191281107065,
-        16.481878075012702
+        29.99898091671237,
+        15.116440638109273
       ],
       "id": "OBJ4",
       "label": "D4",
       "label_rotation": 90,
-      "room_id": "F0-I"
+      "room_id": "F0-K"
     },
     {
       "anchor": [
-        21.9489955072781,
-        9.710512556636845
+        30.01330165706737,
+        7.372413830783996
       ],
       "id": "OBJ5",
-      "label": "C5",
-      "label_rotation": 0,
-      "room_id": "F0-G"
+      "label": "T5",
+      "label_rotation": 90,
+      "room_id": "F0-J"
     }
   ],
   "doors": [
@@ -279,52 +279,22 @@
       "state": "open"
     },
     {
-      "a_room": "F0-B",
-      "anchor": [
-        20.0,
-        2.5
-      ],
-      "b_anchor": null,
-      "b_room": "F0-E",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D16",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
       "a_room": "F0-F",
       "anchor": [
-        34.5,
-        4.0
-      ],
-      "b_anchor": null,
-      "b_room": "F0-J",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D17",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
-      "a_room": "F0-L",
-      "anchor": [
-        27.5,
-        26.0
+        36.0,
+        3.5
       ],
       "b_anchor": null,
       "b_room": null,
       "direction": "both",
       "exit_label": "E1",
       "floor": 0,
-      "id": "D18",
+      "id": "D16",
       "kind": "exit",
       "state": "open"
     }
   ],
-  "entry_room": "F0-A",
+  "entry_room": "F0-M",
   "floors": [
     {
       "grid_height": 26,
@@ -339,7 +309,7 @@
     "contrast": 0.9,
     "difficulty": 3,
     "distractors": 5,
-    "extra_doors": 5,
+    "extra_doors": 3,
     "extra_stairs": 1,
     "floors": 1,
     "grid_height": 26,

@@ -3,11 +3,21 @@
   "distractors": [
     {
       "anchor": [
+        19.634777812114617,
+        6.825577615132006
+      ],
+      "id": "OBJ1",
+      "label": "P1",
+      "label_rotation": 90,
+      "room_id": "F0-H"
+    },
+    {
+      "anchor": [
         9.308487454899277,
         16.984515597418014
       ],
-      "id": "OBJ1",
-      "label": "T1",
+      "id": "OBJ2",
+      "label": "T2",
       "label_rotation": 0,
       "room_id": "F0-F"
     },
@@ -16,8 +26,8 @@
         19.264957209739723,
         11.413578907195047
       ],
-      "id": "OBJ2",
-      "label": "B2",
+      "id": "OBJ3",
+      "label": "B3",
       "label_rotation": 0,
       "room_id": "F0-I"
     },
@@ -26,8 +36,8 @@
         19.362779700277997,
         25.508550173878792
       ],
-      "id": "OBJ3",
-      "label": "P3",
+      "id": "OBJ4",
+      "label": "P4",
       "label_rotation": 90,
       "room_id": "F0-L"
     },
@@ -36,20 +46,10 @@
         1.590989662856798,
         23.548356195838604
       ],
-      "id": "OBJ4",
-      "label": "T4",
+      "id": "OBJ5",
+      "label": "T5",
       "label_rotation": 90,
       "room_id": "F0-C"
-    },
-    {
-      "anchor": [
-        9.055929513869408,
-        24.97777831163593
-      ],
-      "id": "OBJ5",
-      "label": "C5",
-      "label_rotation": 90,
-      "room_id": "F0-G"
     }
   ],
   "doors": [
@@ -126,7 +126,7 @@
       "floor": 0,
       "id": "D5",
       "kind": "internal",
-      "state": "open"
+      "state": "blocked"
     },
     {
       "a_room": "F0-G",
@@ -261,7 +261,7 @@
       "floor": 0,
       "id": "D14",
       "kind": "internal",
-      "state": "blocked"
+      "state": "open"
     },
     {
       "a_room": "F0-F",
@@ -276,7 +276,7 @@
       "floor": 0,
       "id": "D15",
       "kind": "internal",
-      "state": "open"
+      "state": "blocked"
     },
     {
       "a_room": "F0-L",
@@ -291,27 +291,12 @@
       "floor": 0,
       "id": "D16",
       "kind": "internal",
-      "state": "blocked"
+      "state": "open"
     },
     {
       "a_room": "F0-G",
       "anchor": [
-        18.0,
-        22.5
-      ],
-      "b_anchor": null,
-      "b_room": "F0-K",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D17",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
-      "a_room": "F0-M",
-      "anchor": [
-        31.5,
+        17.5,
         26.0
       ],
       "b_anchor": null,
@@ -319,12 +304,12 @@
       "direction": "both",
       "exit_label": "E1",
       "floor": 0,
-      "id": "D18",
+      "id": "D17",
       "kind": "exit",
       "state": "open"
     }
   ],
-  "entry_room": "F0-K",
+  "entry_room": "F0-L",
   "floors": [
     {
       "grid_height": 26,
@@ -339,7 +324,7 @@
     "contrast": 0.9,
     "difficulty": 3,
     "distractors": 5,
-    "extra_doors": 5,
+    "extra_doors": 4,
     "extra_stairs": 1,
     "floors": 1,
     "grid_height": 26,

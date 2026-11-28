@@ -3,24 +3,24 @@
   "distractors": [
     {
       "anchor": [
-        12.493247366936625,
-        9.503623369542346
+        6.901061321262852,
+        10.003451185930007
       ],
       "id": "OBJ1",
       "label": "B1",
       "label_rotation": 0,
-      "room_id": "F0-D"
+      "room_id": "F0-C"
     }
   ],
   "doors": [
     {
-      "a_room": "F0-A",
+      "a_room": "F0-E",
       "anchor": [
-        11.0,
-        7.5
+        20.0,
+        5.5
       ],
       "b_anchor": null,
-      "b_room": "F0-D",
+      "b_room": "F0-C",
       "direction": "both",
       "exit_label": null,
       "floor": 0,
@@ -29,13 +29,13 @@
       "state": "open"
     },
     {
-      "a_room": "F0-A",
+      "a_room": "F0-E",
       "anchor": [
-        11.0,
-        10.5
+        23.5,
+        9.0
       ],
       "b_anchor": null,
-      "b_room": "F0-E",
+      "b_room": "F0-F",
       "direction": "both",
       "exit_label": null,
       "floor": 0,
@@ -44,14 +44,14 @@
       "state": "open"
     },
     {
-      "a_room": "F0-E",
+      "a_room": "F0-C",
       "anchor": [
-        18.0,
-        17.5
+        3.0,
+        7.5
       ],
       "b_anchor": null,
-      "b_room": "F0-F",
-      "direction": "a_to_b",
+      "b_room": "F0-A",
+      "direction": "both",
       "exit_label": null,
       "floor": 0,
       "id": "D3",
@@ -59,13 +59,13 @@
       "state": "open"
     },
     {
-      "a_room": "F0-E",
+      "a_room": "F0-A",
       "anchor": [
-        11.0,
-        13.5
+        3.0,
+        12.5
       ],
       "b_anchor": null,
-      "b_room": "F0-B",
+      "b_room": "F0-D",
       "direction": "both",
       "exit_label": null,
       "floor": 0,
@@ -74,13 +74,13 @@
       "state": "open"
     },
     {
-      "a_room": "F0-F",
+      "a_room": "F0-A",
       "anchor": [
-        18.0,
-        6.5
+        2.5,
+        13.0
       ],
       "b_anchor": null,
-      "b_room": "F0-C",
+      "b_room": "F0-B",
       "direction": "both",
       "exit_label": null,
       "floor": 0,
@@ -89,22 +89,52 @@
       "state": "open"
     },
     {
-      "a_room": "F0-B",
+      "a_room": "F0-C",
       "anchor": [
-        0.0,
-        12.5
+        20.0,
+        10.5
+      ],
+      "b_anchor": null,
+      "b_room": "F0-F",
+      "direction": "both",
+      "exit_label": null,
+      "floor": 0,
+      "id": "D6",
+      "kind": "internal",
+      "state": "open"
+    },
+    {
+      "a_room": "F0-C",
+      "anchor": [
+        15.5,
+        12.0
+      ],
+      "b_anchor": null,
+      "b_room": "F0-D",
+      "direction": "b_to_a",
+      "exit_label": null,
+      "floor": 0,
+      "id": "D7",
+      "kind": "internal",
+      "state": "open"
+    },
+    {
+      "a_room": "F0-D",
+      "anchor": [
+        7.5,
+        18.0
       ],
       "b_anchor": null,
       "b_room": null,
       "direction": "both",
       "exit_label": "E1",
       "floor": 0,
-      "id": "D6",
+      "id": "D8",
       "kind": "exit",
       "state": "open"
     }
   ],
-  "entry_room": "F0-C",
+  "entry_room": "F0-F",
   "floors": [
     {
       "grid_height": 18,
@@ -119,7 +149,7 @@
     "contrast": 1.0,
     "difficulty": 1,
     "distractors": 1,
-    "extra_doors": 0,
+    "extra_doors": 2,
     "extra_stairs": 0,
     "floors": 1,
     "grid_height": 18,
@@ -137,53 +167,53 @@
       "id": "F0-A",
       "label": "A",
       "x0": 0.0,
-      "x1": 11.0,
+      "x1": 3.0,
       "y0": 0.0,
-      "y1": 12.0
+      "y1": 13.0
     },
     {
       "floor": 0,
       "id": "F0-B",
       "label": "B",
       "x0": 0.0,
-      "x1": 11.0,
-      "y0": 12.0,
+      "x1": 3.0,
+      "y0": 13.0,
       "y1": 18.0
     },
     {
       "floor": 0,
       "id": "F0-C",
       "label": "C",
-      "x0": 11.0,
-      "x1": 18.0,
+      "x0": 3.0,
+      "x1": 20.0,
       "y0": 0.0,
-      "y1": 7.0
+      "y1": 12.0
     },
     {
       "floor": 0,
       "id": "F0-D",
       "label": "D",
-      "x0": 11.0,
-      "x1": 18.0,
-      "y0": 7.0,
-      "y1": 10.0
+      "x0": 3.0,
+      "x1": 20.0,
+      "y0": 12.0,
+      "y1": 18.0
     },
     {
       "floor": 0,
       "id": "F0-E",
       "label": "E",
-      "x0": 11.0,
-      "x1": 18.0,
-      "y0": 10.0,
-      "y1": 18.0
+      "x0": 20.0,
+      "x1": 24.0,
+      "y0": 0.0,
+      "y1": 9.0
     },
     {
       "floor": 0,
       "id": "F0-F",
       "label": "F",
-      "x0": 18.0,
+      "x0": 20.0,
       "x1": 24.0,
-      "y0": 0.0,
+      "y0": 9.0,
       "y1": 18.0
     }
   ],

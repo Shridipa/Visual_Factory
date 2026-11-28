@@ -1,0 +1,144 @@
+{
+  "confirmation_confirm_v1": {
+    "confusion_matrix": {
+      "a_to_b": {
+        "a_to_b": 37,
+        "b_to_a": 0,
+        "bidirectional": 0,
+        "unknown": 1
+      },
+      "b_to_a": {
+        "a_to_b": 0,
+        "b_to_a": 31,
+        "bidirectional": 0,
+        "unknown": 1
+      },
+      "bidirectional": {
+        "a_to_b": 0,
+        "b_to_a": 0,
+        "bidirectional": 1901,
+        "unknown": 15
+      }
+    },
+    "direction_correct": 68,
+    "dropped_arrow": 2,
+    "f1": 0.9784,
+    "fn": 2,
+    "fp": 1,
+    "fp_on_bidirectional_doors": 0,
+    "gt_oneway": 70,
+    "matched_pair": 68,
+    "precision": 0.9855,
+    "recall": 0.9714,
+    "reversed": 0,
+    "tp": 68,
+    "unknown": 17
+  },
+  "development_pilot_v2": {
+    "confusion_matrix": {
+      "a_to_b": {
+        "a_to_b": 32,
+        "b_to_a": 0,
+        "bidirectional": 0,
+        "unknown": 0
+      },
+      "b_to_a": {
+        "a_to_b": 0,
+        "b_to_a": 38,
+        "bidirectional": 0,
+        "unknown": 0
+      },
+      "bidirectional": {
+        "a_to_b": 0,
+        "b_to_a": 0,
+        "bidirectional": 1920,
+        "unknown": 0
+      }
+    },
+    "direction_correct": 70,
+    "dropped_arrow": 0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "fp_on_bidirectional_doors": 0,
+    "gt_oneway": 70,
+    "matched_pair": 70,
+    "precision": 1.0,
+    "recall": 1.0,
+    "reversed": 0,
+    "tp": 70,
+    "unknown": 0
+  },
+  "doorway_roi_ablation_oneway": [
+    {
+      "f1": 0.9804,
+      "fn": 0,
+      "fp": 2,
+      "method": "nearest_3x",
+      "precision": 0.9615,
+      "recall": 1.0,
+      "tp": 50
+    },
+    {
+      "f1": 0.9804,
+      "fn": 0,
+      "fp": 2,
+      "method": "bicubic_3x",
+      "precision": 0.9615,
+      "recall": 1.0,
+      "tp": 50
+    },
+    {
+      "f1": 0.9804,
+      "fn": 0,
+      "fp": 2,
+      "method": "lanczos_3x",
+      "precision": 0.9615,
+      "recall": 1.0,
+      "tp": 50
+    },
+    {
+      "f1": 0.9804,
+      "fn": 0,
+      "fp": 2,
+      "method": "original_1x",
+      "precision": 0.9615,
+      "recall": 1.0,
+      "tp": 50
+    },
+    {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "method": "separated_roi_raw_vlm",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 50
+    },
+    {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "method": "separated_roi_evidence_gated",
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 50
+    }
+  ],
+  "m310_m39_unconditional_audit": {
+    "f1": 0.8284,
+    "fn": 0,
+    "fp": 29,
+    "fp_on_bidirectional_doors": 29,
+    "precision": 0.7071,
+    "recall": 1.0,
+    "tp": 70
+  },
+  "m39_conditional_reported": {
+    "direction_correct": 70,
+    "dropped_arrow": 0,
+    "gt_oneway": 70,
+    "matched_pair": 70,
+    "reversed": 0
+  }
+}

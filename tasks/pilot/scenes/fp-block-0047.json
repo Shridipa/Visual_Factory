@@ -3,32 +3,32 @@
   "distractors": [
     {
       "anchor": [
-        13.652569528622479,
-        9.362180418674122
+        15.447138315428077,
+        5.789783790092549
       ],
       "id": "OBJ1",
-      "label": "C1",
-      "label_rotation": 0,
-      "room_id": "F0-D"
+      "label": "B1",
+      "label_rotation": 90,
+      "room_id": "F0-C"
     },
     {
       "anchor": [
-        0.7772593155428974,
-        18.689697288234928
+        4.378210692826191,
+        17.51796583278936
       ],
       "id": "OBJ2",
-      "label": "B2",
-      "label_rotation": 0,
-      "room_id": "F0-A"
+      "label": "C2",
+      "label_rotation": 90,
+      "room_id": "F0-B"
     },
     {
       "anchor": [
-        13.730373905912188,
-        13.415187656481137
+        15.176150740855952,
+        13.141630669281414
       ],
       "id": "OBJ3",
       "label": "B3",
-      "label_rotation": 0,
+      "label_rotation": 90,
       "room_id": "F0-F"
     }
   ],

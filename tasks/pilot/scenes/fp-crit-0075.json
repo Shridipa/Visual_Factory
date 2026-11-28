@@ -3,33 +3,33 @@
   "distractors": [
     {
       "anchor": [
-        25.229519814198987,
-        13.132976588543768
+        25.575735249514253,
+        17.43660150155282
       ],
       "id": "OBJ1",
-      "label": "C1",
-      "label_rotation": 0,
-      "room_id": "F0-G"
-    },
-    {
-      "anchor": [
-        1.2692943510630013,
-        5.846328917285536
-      ],
-      "id": "OBJ2",
-      "label": "C2",
-      "label_rotation": 0,
-      "room_id": "F0-A"
-    },
-    {
-      "anchor": [
-        25.227678033897515,
-        17.52176312987111
-      ],
-      "id": "OBJ3",
-      "label": "T3",
+      "label": "P1",
       "label_rotation": 0,
       "room_id": "F0-H"
+    },
+    {
+      "anchor": [
+        1.020222561094707,
+        19.5863064425512
+      ],
+      "id": "OBJ2",
+      "label": "S2",
+      "label_rotation": 0,
+      "room_id": "F0-B"
+    },
+    {
+      "anchor": [
+        25.671537501818896,
+        5.446514352733774
+      ],
+      "id": "OBJ3",
+      "label": "F3",
+      "label_rotation": 0,
+      "room_id": "F0-F"
     }
   ],
   "doors": [
@@ -184,37 +184,22 @@
       "state": "open"
     },
     {
-      "a_room": "F0-C",
+      "a_room": "F0-F",
       "anchor": [
-        24.0,
-        8.5
-      ],
-      "b_anchor": null,
-      "b_room": "F0-G",
-      "direction": "both",
-      "exit_label": null,
-      "floor": 0,
-      "id": "D11",
-      "kind": "internal",
-      "state": "open"
-    },
-    {
-      "a_room": "F0-B",
-      "anchor": [
-        0.5,
-        22.0
+        30.0,
+        3.5
       ],
       "b_anchor": null,
       "b_room": null,
       "direction": "both",
       "exit_label": "E1",
       "floor": 0,
-      "id": "D12",
+      "id": "D11",
       "kind": "exit",
       "state": "open"
     }
   ],
-  "entry_room": "F0-I",
+  "entry_room": "F0-C",
   "floors": [
     {
       "grid_height": 22,
@@ -229,7 +214,7 @@
     "contrast": 0.95,
     "difficulty": 2,
     "distractors": 3,
-    "extra_doors": 3,
+    "extra_doors": 2,
     "extra_stairs": 0,
     "floors": 1,
     "grid_height": 22,

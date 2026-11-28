@@ -3,33 +3,33 @@
   "distractors": [
     {
       "anchor": [
-        6.531545010114639,
-        19.146156385134905
+        7.06078678323235,
+        18.548450065209067
       ],
       "id": "OBJ1",
-      "label": "S1",
-      "label_rotation": 90,
+      "label": "F1",
+      "label_rotation": 0,
       "room_id": "F0-D"
     },
     {
       "anchor": [
-        23.873515987189908,
-        21.377729961590976
+        21.623464440662612,
+        2.519756022784003
       ],
       "id": "OBJ2",
-      "label": "D2",
-      "label_rotation": 0,
-      "room_id": "F0-I"
+      "label": "C2",
+      "label_rotation": 90,
+      "room_id": "F0-E"
     },
     {
       "anchor": [
-        0.69753442175539,
-        18.126526825186403
+        23.892306587441016,
+        21.542268149805736
       ],
       "id": "OBJ3",
-      "label": "D3",
+      "label": "S3",
       "label_rotation": 0,
-      "room_id": "F0-A"
+      "room_id": "F0-I"
     }
   ],
   "doors": [

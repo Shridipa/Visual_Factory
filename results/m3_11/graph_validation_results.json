@@ -1,0 +1,124 @@
+{
+  "confirmation_confirm_v1": {
+    "blocked_invalid_graphs": [],
+    "graph_integrity_valid": 180,
+    "json_parse_ok": 180,
+    "relationship_metrics": {
+      "cross_floor_connector_pairing": {
+        "f1": 0.9833,
+        "fn": 1,
+        "fp": 1,
+        "gt": 60,
+        "precision": 0.9833,
+        "pred": 60,
+        "recall": 0.9833,
+        "tp": 59
+      },
+      "door_endpoint_pairs": {
+        "f1": 0.9947,
+        "fn": 17,
+        "fp": 4,
+        "gt": 1986,
+        "precision": 0.998,
+        "pred": 1973,
+        "recall": 0.9914,
+        "tp": 1969
+      },
+      "door_id_to_edge_assignment": {
+        "f1": 0.9929,
+        "fn": 17,
+        "fp": 11,
+        "gt": 1986,
+        "precision": 0.9944,
+        "pred": 1980,
+        "recall": 0.9914,
+        "tp": 1969
+      },
+      "room_to_door_adjacency_incidence": {
+        "f1": 0.9957,
+        "fn": 23,
+        "fp": 11,
+        "gt": 3972,
+        "precision": 0.9972,
+        "pred": 3960,
+        "recall": 0.9942,
+        "tp": 3949
+      },
+      "stair_to_floor_correspondence": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "gt": 120,
+        "precision": 1.0,
+        "pred": 120,
+        "recall": 1.0,
+        "tp": 120
+      }
+    },
+    "schema_valid": 180,
+    "solver_executed": 179,
+    "structural_valid": 180,
+    "total": 180
+  },
+  "development_pilot_v2": {
+    "blocked_invalid_graphs": [],
+    "graph_integrity_valid": 180,
+    "json_parse_ok": 180,
+    "relationship_metrics": {
+      "cross_floor_connector_pairing": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "gt": 60,
+        "precision": 1.0,
+        "pred": 60,
+        "recall": 1.0,
+        "tp": 60
+      },
+      "door_endpoint_pairs": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "gt": 1990,
+        "precision": 1.0,
+        "pred": 1990,
+        "recall": 1.0,
+        "tp": 1990
+      },
+      "door_id_to_edge_assignment": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "gt": 1990,
+        "precision": 1.0,
+        "pred": 1990,
+        "recall": 1.0,
+        "tp": 1990
+      },
+      "room_to_door_adjacency_incidence": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "gt": 3980,
+        "precision": 1.0,
+        "pred": 3980,
+        "recall": 1.0,
+        "tp": 3980
+      },
+      "stair_to_floor_correspondence": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "gt": 120,
+        "precision": 1.0,
+        "pred": 120,
+        "recall": 1.0,
+        "tp": 120
+      }
+    },
+    "schema_valid": 180,
+    "solver_executed": 180,
+    "structural_valid": 180,
+    "total": 180
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "frozen_utc": "2026-11-27T17:24:43.885179+00:00",
+  "model": "qwen3-vl:4b-instruct",
+  "model_digest": "84f7ed8042fa7cdbd902f7dcb7d0370e032095047cc3244179f263b77b5bc318",
+  "ollama_version": "0.40.18",
+  "prompt_sha256": {
+    "M311_ARROW_SYS": "7ec838a388e95d8728e54bfb5f30c71b5109ac1215b74a2ee6a0934b4f062903",
+    "M311_BADGE_SYS": "82139ee424a7a81aa8555711afea8488c259d82dce3cdf178097f51f22aeb1ab",
+    "M311_BLOCKED_SYS": "95a0f451f25efd65e6333be8413a0cc90a3bf2e6635e67a3aff416d421937375",
+    "M311_GEOMETRY_SYS": "40a9a56b436bed14eef802855a6984f85d82cc99c0913d7fd4d348d4508fa264",
+    "M38B_EXIT_SYS": "28a8ab96ddd28b4367180b6cd0ca6ecccbe7abe7218e3a8c1b43ebeae42b00be",
+    "M38B_ROOM_SYS": "3fea4fbd2935f5d80cb347021dc48defb5f1b8d3802155f3736b0b0cfe37ff8f",
+    "M38B_STAIR_SYS": "bab33f4af704a2bbf96089ee1d94196ce6d8136df9e1cd9741d802fd1ad717bc"
+  },
+  "roi_design": {
+    "badge_suppression": "mask_beige_pill_preserving_red_blue_green_purple_and_structural_walls",
+    "doorway_channels": [
+      "A_geometry_sym_64x64_3x_LANCZOS",
+      "B_badge_pill_only_3x_LANCZOS",
+      "C_blocked_gap_36x36_4x_LANCZOS",
+      "D_arrow_sym_64x64_3x_LANCZOS"
+    ],
+    "evidence_consistency_gate": true
+  },
+  "sampling": {
+    "format": "json",
+    "logprobs": true,
+    "num_ctx": 4096,
+    "seed": 42,
+    "temperature": 0.0
+  }
+}

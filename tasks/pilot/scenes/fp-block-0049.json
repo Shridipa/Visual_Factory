@@ -3,23 +3,23 @@
   "distractors": [
     {
       "anchor": [
-        1.2128992091239719,
-        15.108852557492112
+        12.44999805710328,
+        19.450958101897534
       ],
       "id": "OBJ1",
-      "label": "F1",
-      "label_rotation": 90,
-      "room_id": "F0-A"
+      "label": "D1",
+      "label_rotation": 0,
+      "room_id": "F0-F"
     },
     {
       "anchor": [
-        26.720070206698107,
-        20.54097026819367
+        23.696050406396783,
+        19.2505313856416
       ],
       "id": "OBJ2",
-      "label": "T2",
+      "label": "P2",
       "label_rotation": 0,
-      "room_id": "F0-I"
+      "room_id": "F0-G"
     },
     {
       "anchor": [
