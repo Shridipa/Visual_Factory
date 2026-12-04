@@ -20,7 +20,9 @@ env/
 !.env.example
 results/*
 !results/m3_11/
-tests/
+!results/m4_multi_model/
+tasks/pilot_baseline_pre_correction/
+*.docx
 *.tmp
 
 .DS_Store

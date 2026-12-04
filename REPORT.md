@@ -19,7 +19,7 @@ Standard VQA datasets cannot isolate these failures cleanly because answers ofte
 
 ## 2. System Architecture & Independent Ground-Truth Verification
 
-1. **Parametric Scene Synthesis (`factory/`):** Generates single- and multi-floor building graphs (`1–3` floors, `5–13` rooms, `24×18` to `36×26` grids) with labeled rooms (`Room A..M`), exterior exits (`E1..`), labeled doorways (`D1..`), red-`X` blocked doors, directional one-way doors, inter-floor stairs (`S1..`), desk distractors (`D#` inside rooms), and visual robustness knobs (`contrast`, `label_noise`).
+1. **Parametric Scene Synthesis (`factory/`):** Generates single- and multi-floor building graphs (`1–3` floors, `5–13` rooms, `24×18` to `36×26` grids) with labeled rooms (`Room A..M`), exterior exits (`E1..`), labeled doorways (`D1..`), red-`X` blocked doors, directional one-way doors, inter-floor stairs (`S1..`), labeled distractors (`OBJ-##` inside rooms), and visual robustness knobs (`contrast`, `label_noise`).
 2. **Independent Formal Reference Solver:** Ground-truth answers are computed deterministically over the directed floor graph using **NetworkX** shortest paths, reachability BFS, and edge-cut criticality checks — completely independent of every evaluated VLM.
 3. **Zero-Leakage Blinded Evaluation (`eval/`):** Models receive only `BlindedTask` (image PNG + natural-language question + strict `SYSTEM_INSTRUCTION`), never `SceneSpec`, ground-truth answers, or metadata. Both `accuracy_over_planned` and `accuracy_over_parsed` are reported separately, with parse failures and HTTP errors preserved verbatim in `predictions.jsonl`.
 

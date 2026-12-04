@@ -1,0 +1,192 @@
+{
+  "dataset_dir": "tasks\\confirm_v1",
+  "per_cell": 1,
+  "seed": 20261128,
+  "selection_version": "m4_stratified_18_v1",
+  "selections": [
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "int:3",
+      "image": "images/fp-route-0009.png",
+      "image_sha256": "ccdb18510d40b0f8218cbd52066f658131402b29cc75bab9313185c87d59835a",
+      "task_id": "fp-route-0009",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "int:3",
+      "image": "images/fp-route-0020.png",
+      "image_sha256": "dc5e331fd287fecd73b07204e7d972d35735626c9fb607a863bd98ab53df5e7a",
+      "task_id": "fp-route-0020",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "int:2",
+      "image": "images/fp-route-0024.png",
+      "image_sha256": "e369aefdca1f6f2f5cbd7ccda52e9cca9651c577e8ca1cb3e23442cb4c9882e9",
+      "task_id": "fp-route-0024",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": "No",
+      "ground_truth_class": "No",
+      "image": "images/fp-block-0031.png",
+      "image_sha256": "0185d080ee1383bbd5f5aa1636b8b2029b657657ea6dc8e832a01813de814651",
+      "task_id": "fp-block-0031",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": "Yes",
+      "ground_truth_class": "Yes",
+      "image": "images/fp-block-0048.png",
+      "image_sha256": "2f3b60a74dd32abdbf8b7fc45807762f8d1f0c6dd14d757ac823e41b82385ed5",
+      "task_id": "fp-block-0048",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": "No",
+      "ground_truth_class": "No",
+      "image": "images/fp-block-0055.png",
+      "image_sha256": "04823ce6d285b0dff508142db54864e756d9f0c8a2f3f76770aec56537f0e107",
+      "task_id": "fp-block-0055",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 0,
+      "ground_truth_class": "count_0",
+      "image": "images/fp-crit-0064.png",
+      "image_sha256": "8e324a9d9e0651716526b186060e34646f71dc7f7ec88928b0b78d012ea07540",
+      "task_id": "fp-crit-0064",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "count_nonzero",
+      "image": "images/fp-crit-0073.png",
+      "image_sha256": "55e88f2d2b9c14d5d4bac3f8cdfc7e9990e71303dfdabe932c31b7287219e4b4",
+      "task_id": "fp-crit-0073",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": "D4",
+      "ground_truth_class": "label",
+      "image": "images/fp-crit-0088.png",
+      "image_sha256": "b87c70fab6c49deca6ec964c648f507e62097cce7f67632ce26f18090dada367",
+      "task_id": "fp-crit-0088",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "int:2",
+      "image": "images/fp-reach-0099.png",
+      "image_sha256": "912851cee439ca7129fc14a7b9f4174cd7f42ab1e346562baff720d67d347875",
+      "task_id": "fp-reach-0099",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 7,
+      "ground_truth_class": "int:7",
+      "image": "images/fp-reach-0109.png",
+      "image_sha256": "e625717fa4f9b1d9c0ea4c4263fcd401d9a1592233a886751abb5e5778daad68",
+      "task_id": "fp-reach-0109",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 10,
+      "ground_truth_class": "int:10",
+      "image": "images/fp-reach-0117.png",
+      "image_sha256": "f884c5f82c5cbd95cabe84a94f46192ed278298d7824d6727d323a423b2fa2d4",
+      "task_id": "fp-reach-0117",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 4,
+      "ground_truth_class": "finite_route",
+      "image": "images/fp-oneway-0125.png",
+      "image_sha256": "e806c32e4a9317a84c42ba02f1d33a646bd73e374c2941ba2e40e1003844c940",
+      "task_id": "fp-oneway-0125",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": -1,
+      "ground_truth_class": "unreachable (-1)",
+      "image": "images/fp-oneway-0139.png",
+      "image_sha256": "1cca799c567b54bcb9bb725170700f868fa7bf6ac59bfcd51a603229e54dc212",
+      "task_id": "fp-oneway-0139",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 7,
+      "ground_truth_class": "finite_route",
+      "image": "images/fp-oneway-0145.png",
+      "image_sha256": "37d99341902bdc920a93e9e74787c591beb8a59f03a19bcd6c635887edb24d84",
+      "task_id": "fp-oneway-0145",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 8,
+      "ground_truth_class": "int:8",
+      "image": "images/fp-multi-0153.png",
+      "image_sha256": "0cc252815b712668c4890876a6c4f9c15168883f1faf24ee965f8bd952fdd478",
+      "task_id": "fp-multi-0153",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 9,
+      "ground_truth_class": "int:9",
+      "image": "images/fp-multi-0162.png",
+      "image_sha256": "195f59e7eeb56b9e95650ec72920d4a4dee909286c02bd1cbcff27a1818bf0b9",
+      "task_id": "fp-multi-0162",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 8,
+      "ground_truth_class": "int:8",
+      "image": "images/fp-multi-0179.png",
+      "image_sha256": "caf32afab69caf274dd373741d86eaf4b912cf8e91d6edbeea4544a36bb94015",
+      "task_id": "fp-multi-0179",
+      "task_type": "multi_floor"
+    }
+  ],
+  "task_count": 18,
+  "task_ids": [
+    "fp-route-0009",
+    "fp-route-0020",
+    "fp-route-0024",
+    "fp-block-0031",
+    "fp-block-0048",
+    "fp-block-0055",
+    "fp-crit-0064",
+    "fp-crit-0073",
+    "fp-crit-0088",
+    "fp-reach-0099",
+    "fp-reach-0109",
+    "fp-reach-0117",
+    "fp-oneway-0125",
+    "fp-oneway-0139",
+    "fp-oneway-0145",
+    "fp-multi-0153",
+    "fp-multi-0162",
+    "fp-multi-0179"
+  ],
+  "tasks_jsonl_sha256": "b40b841482946ca62af4a38ef7e0b3cc2e0ccfa4a17e4ef72ed5e9e1f4e49de7"
+}

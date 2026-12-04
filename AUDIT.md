@@ -1,7 +1,7 @@
 # Visual Task Factory — Project Audit
 
 > **Track 02 · Innodata AI Hackathon**  
-> Audit Date: 2026-11-28 · Benchmark: `tasks/confirm_v1/` (180 held-out tasks)
+> Audit Date: 2026-12-04 · Benchmark: `tasks/confirm_v1/` (180 held-out tasks)
 
 ---
 
@@ -23,6 +23,8 @@
 14. [CLI Reference](#14-cli-reference)
 15. [Validation Gates](#15-validation-gates)
 16. [Evaluation Criteria Mapping](#16-evaluation-criteria-mapping)
+17. [Mutation Testing & Validation Log](#17-mutation-testing--validation-log)
+18. [Tools, Models & AI Agents Declared](#18-tools-models--ai-agents-declared)
 
 ---
 
@@ -647,11 +649,12 @@ python -m eval.benchmark run-cloud  # run Gemini arms
 
 | Check | Result |
 |---|---|
-| `python -m pytest -q` | **179 passed** (`0` failed, `0` skipped) |
-| `ruff check eval` | **All checks passed!** (`0` errors, `0` comments/docstrings) |
-| `eval.benchmark demo --live-ollama` | `3/3` hashes & NetworkX verified; live `qwen3-vl:4b-instruct` predictions match saved M4 direct runs (`3`, `3`, `4`) |
-| `eval.m311 --dataset tasks/confirm_v1 --max-tasks 1` | Live `qwen3-vl:4b-instruct` neuro-symbolic run: `1/1` strict E2E correct (`fp-route-0001`: `5`) |
-| `eval.benchmark analyze` | Exact SHA-256 parity across `M4_REPORT.md` and CSV deliverables; 4 figures regenerated cleanly |
+| `python -m pytest -q` | **180 passed** in `49.88s` (`0` failed, `0` skipped) |
+| `python -m tests.test_mutation` | **6/6 mutants killed** (`mutation_score = 1.0`) |
+| `ruff check factory eval tests/test_mutation.py tests/__init__.py` | **All checks passed!** (`0` errors, `0` comments in `factory/` & `eval/`) |
+| `verify_dataset("tasks/pilot_v2")` & `verify_dataset("tasks/confirm_v1")` | **180/180** and **180/180** verified (`ok: true`, `0` problems) |
+| `eval.benchmark demo --render-figure` | `3/3` SHA-256 & NetworkX verified (`5`, `4`, `7`); rendered `fig5_case_studies.png` |
+| `eval.benchmark analyze` | Exact SHA-256 parity across `M4_REPORT.md` and CSV deliverables; figures regenerated cleanly |
 
 ---
 
@@ -673,11 +676,50 @@ python -m eval.benchmark run-cloud  # run Gemini arms
 
 | Criterion | Weight | Evidence |
 |---|---|---|
-| **Working implementation & repeatability** | 25% | End-to-end pipeline runs (`n=180`); `temperature=0.0, seed=42` → 100% exact match (`54/54`); `179/179` automated checks passing + live `qwen3-vl:4b-instruct` smoke runs verified |
-| **Validity & validation evidence** | 25% | 7-layer validation gates; dual solver cross-check (NetworkX + BFS); SHA-256-locked datasets; `BlindedTask` zero-leakage contract; M3.11 integrity gate abstention |
+| **Working implementation & repeatability** | 25% | End-to-end pipeline runs (`n=180`); `temperature=0.0, seed=42` → 100% exact match (`54/54`); `180/180` automated tests + `6/6` mutation tests verified |
+| **Validity & validation evidence** | 25% | 7-layer validation gates; dual solver cross-check (NetworkX + BFS); SHA-256-locked datasets (`180/180` dev + `180/180` held-out); `6/6` mutation score `1.0`; M3.11 integrity gate abstention |
 | **Meaningful variation** | 20% | 6 structurally distinct task families × 3 difficulty tiers; 10 visual/topological knobs; `stratified_18` balanced selection; Figure 2 heatmap; Figure 3 degradation curves |
-| **Original approach & engineering judgement** | 15% | M3.11 neuro-symbolic decomposition (+70.56 pp over direct VLM); separated ROI channels vs. holistic read; forensic audit discipline; honest limitations; 6-file SOLID modular `eval/` (`2,262` lines / `2,012` SLOC, zero comments) |
+| **Original approach & engineering judgement** | 15% | M3.11 neuro-symbolic decomposition (+70.56 pp over direct VLM); separated ROI channels vs. holistic read; forensic audit discipline; honest limitations; 6-file `eval/` (`2,262` lines) & 11-file `factory/` (`2,923` lines, zero comments) |
 | **Practical impact & communication** | 15% | Emergency-egress motivation; `demo --render-figure` & `--live-ollama` live pipeline; Figure 5 case studies; `REPORT.md` executive summary; `AUDIT.md` full technical audit |
+
+---
+
+## 17. Mutation Testing & Validation Log
+
+### Mutation Suite (`tests/test_mutation.py`)
+
+Command: `python -m tests.test_mutation` (also executed inside `python -m pytest -q`)
+
+| Mutant | Defect Injected | Baseline | Killed? | Gate / Check Triggered |
+|---|---|---|---|---|
+| `solver_disagreement` | Perturb primary solver output (`+1`) vs. alternate BFS | Pass | **Yes** | Gate 2 `independent_solvers_agree` |
+| `erased_door_badge` | Overwrite internal door `D1` pill badge pixels in PNG | Pass | **Yes** | `verify_rendered_evidence` (`missing_door_badge_pixels`) |
+| `erased_blocked_red_x` | Erase red `X` pixels on blocked doorway `D3` | Pass | **Yes** | `verify_rendered_evidence` (`missing_blocked_indicator_pixels`) |
+| `erased_oneway_arrow` | Erase destination blue arrow pixels on one-way doorway `D3` | Pass | **Yes** | `verify_rendered_evidence` (`missing_or_misdirected_one_way_arrow`) |
+| `prompt_answer_leakage` | Inject ground-truth answer into natural-language prompt | Pass | **Yes** | Gate 3 `no_answer_leakage` |
+| `m311_corrupt_graph_and_ref` | Inject self-loop (`endpoint_b = A`) and invalid `D99` target | Pass | **Yes** | `invalid_graph_blocked`, `invalid_blocked_door_reference` (`solver_executed=False`) |
+
+**Result:** `6 / 6` mutants killed (`mutation_score = 1.0`).
+
+### Documented Validation Log & Engineering Fixes
+
+- **M3.9 → M3.11 Perception & Integrity Fixes:** Separated doorway crops (`badge_crop`, masked `36×36` `4×` LANCZOS `blocked_crop`, masked `64×64` `3×` LANCZOS `arrow_crop`) eliminated `28` horizontal-`D3` false-positive blocked predictions; mandatory graph integrity gate blocked unsafe solves and improved `pilot_v2` strict E2E accuracy from `163/180` (`90.56%`) to `180/180` (`100.00%`) and `confirm_v1` to `178/180` (`98.89%`).
+- **Determinism & Replay Locks:** Fixed `temperature=0.0, seed=42` decoding reduced crop diffs to `0` (`14/14` repeatability suite; `54/54 = 100.00%` exact direct-VLM repeatability across Run 1 vs Run 2).
+- **Latest Repository Verification Snapshot (2026-12-04):**
+  - `ruff check factory eval tests/test_mutation.py tests/__init__.py` → `All checks passed!`
+  - `python -m tests.test_mutation` → `6/6` killed (`mutation_score = 1.0`)
+  - `verify_dataset("tasks/pilot_v2")` & `verify_dataset("tasks/confirm_v1")` → `180/180` & `180/180` (`ok: true`)
+  - `python -m eval.benchmark demo --render-figure` → `3/3` hashes & live NetworkX verified; updated `results/m4_multi_model/figures/fig5_case_studies.png`
+  - `python -m pytest -q` → `180 passed in 49.88s`
+  - *Note:* Docker build (`Dockerfile`) has not yet been runtime-verified on this Windows host because Docker Engine is not installed locally.
+
+---
+
+## 18. Tools, Models & AI Agents Declared
+
+- **Evaluated Vision-Language Models:** `qwen3-vl:4b-instruct` (local Ollama HTTP API), `gemini-2.5-flash`, `gemini-3.5-flash-lite`, and partial quota-capped runs of `gemini-3.5-flash` and `gemini-3-flash-preview` (Google GenAI SDK).
+- **Pipeline & Verification Libraries:** Python `3.10+`, `networkx`, `pillow`, `pydantic`, `httpx`, `numpy`, `scipy`, `pandas`, `matplotlib`, `pytest`, `ruff`, and `google-genai`.
+- **AI Coding Assistants Used in Development:** Antigravity (Google DeepMind coding agent used for codebase refactoring, documentation audit, mutation test harness, and Docker/Git packaging) and team coding assistants (`Claude Code` per team workflow).
 
 ---
 

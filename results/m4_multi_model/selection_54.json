@@ -1,0 +1,552 @@
+{
+  "dataset_dir": "tasks\\confirm_v1",
+  "per_cell": 3,
+  "seed": 20261128,
+  "selection_version": "m4_stratified_54_v1",
+  "selections": [
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "int:3",
+      "image": "images/fp-route-0009.png",
+      "image_sha256": "ccdb18510d40b0f8218cbd52066f658131402b29cc75bab9313185c87d59835a",
+      "task_id": "fp-route-0009",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 5,
+      "ground_truth_class": "int:5",
+      "image": "images/fp-route-0010.png",
+      "image_sha256": "ee659b15600ffea268302de76fdfbaed1df50d70d00d376c7ebf84345603388f",
+      "task_id": "fp-route-0010",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 4,
+      "ground_truth_class": "int:4",
+      "image": "images/fp-route-0003.png",
+      "image_sha256": "dc500e6d0b298be4f4f1239a29451fba94a1e78f9c218cc5275b39d30b915c64",
+      "task_id": "fp-route-0003",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "int:3",
+      "image": "images/fp-route-0020.png",
+      "image_sha256": "dc5e331fd287fecd73b07204e7d972d35735626c9fb607a863bd98ab53df5e7a",
+      "task_id": "fp-route-0020",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 5,
+      "ground_truth_class": "int:5",
+      "image": "images/fp-route-0019.png",
+      "image_sha256": "55fb62663f476cc4aa5e79f7cf6ea2df325b60a5ee0be6b71baf443cc75d2b50",
+      "task_id": "fp-route-0019",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "int:2",
+      "image": "images/fp-route-0016.png",
+      "image_sha256": "ceb7ca2dd0c6d8c4b8b463e2a93a07ad88cb7eb455c51464a10e38d65d1d74bf",
+      "task_id": "fp-route-0016",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "int:2",
+      "image": "images/fp-route-0024.png",
+      "image_sha256": "e369aefdca1f6f2f5cbd7ccda52e9cca9651c577e8ca1cb3e23442cb4c9882e9",
+      "task_id": "fp-route-0024",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "int:3",
+      "image": "images/fp-route-0026.png",
+      "image_sha256": "ed716ce1b992adb66f680e93acde6de8ec4dd9477047aee54244a6314fb73b0e",
+      "task_id": "fp-route-0026",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 6,
+      "ground_truth_class": "int:6",
+      "image": "images/fp-route-0027.png",
+      "image_sha256": "b185ed353e46d506e9abe74716a04b7f01dfdac1044e19111b2d1e6043ed3fa1",
+      "task_id": "fp-route-0027",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": "No",
+      "ground_truth_class": "No",
+      "image": "images/fp-block-0031.png",
+      "image_sha256": "0185d080ee1383bbd5f5aa1636b8b2029b657657ea6dc8e832a01813de814651",
+      "task_id": "fp-block-0031",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": "Yes",
+      "ground_truth_class": "Yes",
+      "image": "images/fp-block-0034.png",
+      "image_sha256": "23866a14d61306d9e8058bca44fd5a3f08fa241133a77139f830200ae132d34f",
+      "task_id": "fp-block-0034",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": "No",
+      "ground_truth_class": "No",
+      "image": "images/fp-block-0039.png",
+      "image_sha256": "94af11e7cd89bf60b41421dd89f73bb4ce485ba9840c8cb462e07d8a7a2c4feb",
+      "task_id": "fp-block-0039",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": "Yes",
+      "ground_truth_class": "Yes",
+      "image": "images/fp-block-0048.png",
+      "image_sha256": "2f3b60a74dd32abdbf8b7fc45807762f8d1f0c6dd14d757ac823e41b82385ed5",
+      "task_id": "fp-block-0048",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": "No",
+      "ground_truth_class": "No",
+      "image": "images/fp-block-0045.png",
+      "image_sha256": "a875775dd563a4d6b603268f482e99e335aae2901bad4eb83915cca459f9349d",
+      "task_id": "fp-block-0045",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": "Yes",
+      "ground_truth_class": "Yes",
+      "image": "images/fp-block-0050.png",
+      "image_sha256": "bbf22ceba52801f8e3ed00d259ba1fb2cd534d2f5cad14de70ea0f987e537112",
+      "task_id": "fp-block-0050",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": "No",
+      "ground_truth_class": "No",
+      "image": "images/fp-block-0055.png",
+      "image_sha256": "04823ce6d285b0dff508142db54864e756d9f0c8a2f3f76770aec56537f0e107",
+      "task_id": "fp-block-0055",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": "Yes",
+      "ground_truth_class": "Yes",
+      "image": "images/fp-block-0058.png",
+      "image_sha256": "dce29f68b04f97c304e4256d96878028a39a658972526f97ff295d9c1943172d",
+      "task_id": "fp-block-0058",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": "No",
+      "ground_truth_class": "No",
+      "image": "images/fp-block-0053.png",
+      "image_sha256": "5f683ed9510817b05afa3ef7d80b15ef840640035c1c52593f7d9d207663f917",
+      "task_id": "fp-block-0053",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 0,
+      "ground_truth_class": "count_0",
+      "image": "images/fp-crit-0064.png",
+      "image_sha256": "8e324a9d9e0651716526b186060e34646f71dc7f7ec88928b0b78d012ea07540",
+      "task_id": "fp-crit-0064",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "count_nonzero",
+      "image": "images/fp-crit-0065.png",
+      "image_sha256": "246402f040c9af8ca2f49362e5119798b552067deb32ea2e0732a545a31d6288",
+      "task_id": "fp-crit-0065",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": "D2",
+      "ground_truth_class": "label",
+      "image": "images/fp-crit-0069.png",
+      "image_sha256": "b90c0d981782e2a19ab77d4ae6250f587f8a52e9f51c3422a1a2beec63c86b95",
+      "task_id": "fp-crit-0069",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "count_nonzero",
+      "image": "images/fp-crit-0073.png",
+      "image_sha256": "55e88f2d2b9c14d5d4bac3f8cdfc7e9990e71303dfdabe932c31b7287219e4b4",
+      "task_id": "fp-crit-0073",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": "D3",
+      "ground_truth_class": "label",
+      "image": "images/fp-crit-0078.png",
+      "image_sha256": "d2a6e0769ca968ac2a80f6d86772c24ec90b9688232913e291a7b85991223d00",
+      "task_id": "fp-crit-0078",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 0,
+      "ground_truth_class": "count_0",
+      "image": "images/fp-crit-0071.png",
+      "image_sha256": "7ac68d2088149d2491a86c34ae062269abfe68f681ce84c18989e75368c3c25d",
+      "task_id": "fp-crit-0071",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": "D4",
+      "ground_truth_class": "label",
+      "image": "images/fp-crit-0088.png",
+      "image_sha256": "b87c70fab6c49deca6ec964c648f507e62097cce7f67632ce26f18090dada367",
+      "task_id": "fp-crit-0088",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 4,
+      "ground_truth_class": "count_nonzero",
+      "image": "images/fp-crit-0086.png",
+      "image_sha256": "5f789f312745f25cd810c4160e2689c34870f9811a202ab10c8e065b214e1574",
+      "task_id": "fp-crit-0086",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 0,
+      "ground_truth_class": "count_0",
+      "image": "images/fp-crit-0085.png",
+      "image_sha256": "c67172a869a3e732769e41d693c91fbab8e4f7b1dcef65cf0ea203365561cde1",
+      "task_id": "fp-crit-0085",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "int:2",
+      "image": "images/fp-reach-0099.png",
+      "image_sha256": "912851cee439ca7129fc14a7b9f4174cd7f42ab1e346562baff720d67d347875",
+      "task_id": "fp-reach-0099",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 5,
+      "ground_truth_class": "int:5",
+      "image": "images/fp-reach-0094.png",
+      "image_sha256": "ca00220b7708556b1b438078fa3620da4f7a5a3bbc840668955e1cda20edf5ab",
+      "task_id": "fp-reach-0094",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 1,
+      "ground_truth_class": "int:1",
+      "image": "images/fp-reach-0096.png",
+      "image_sha256": "c6c2e50dd0933ef4ac40a71bf1d1c40c0cd71508b0f8c300baf8dba0c4f4ff59",
+      "task_id": "fp-reach-0096",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 7,
+      "ground_truth_class": "int:7",
+      "image": "images/fp-reach-0109.png",
+      "image_sha256": "e625717fa4f9b1d9c0ea4c4263fcd401d9a1592233a886751abb5e5778daad68",
+      "task_id": "fp-reach-0109",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 8,
+      "ground_truth_class": "int:8",
+      "image": "images/fp-reach-0105.png",
+      "image_sha256": "cfb2d827d59643991b0d4988ad0e899ccfddc9d1ff51857c8dfeb257c813fa14",
+      "task_id": "fp-reach-0105",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "int:2",
+      "image": "images/fp-reach-0106.png",
+      "image_sha256": "c229816ebd0223893ff97e879f91e93afcc7b399eb67b5fa669957a79f3e8bc1",
+      "task_id": "fp-reach-0106",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 10,
+      "ground_truth_class": "int:10",
+      "image": "images/fp-reach-0117.png",
+      "image_sha256": "f884c5f82c5cbd95cabe84a94f46192ed278298d7824d6727d323a423b2fa2d4",
+      "task_id": "fp-reach-0117",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 2,
+      "ground_truth_class": "int:2",
+      "image": "images/fp-reach-0114.png",
+      "image_sha256": "579d70ef15eb8662eef9f12ffc7308bf8dc398c0ec5d0e9d67772a5d1e9988f4",
+      "task_id": "fp-reach-0114",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 12,
+      "ground_truth_class": "int:12",
+      "image": "images/fp-reach-0120.png",
+      "image_sha256": "0e066ddacbc7d1c12a3d3c92b8bdf9bcf532559fb073ad70df4d77e83b0df68f",
+      "task_id": "fp-reach-0120",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 4,
+      "ground_truth_class": "finite_route",
+      "image": "images/fp-oneway-0125.png",
+      "image_sha256": "e806c32e4a9317a84c42ba02f1d33a646bd73e374c2941ba2e40e1003844c940",
+      "task_id": "fp-oneway-0125",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": -1,
+      "ground_truth_class": "unreachable (-1)",
+      "image": "images/fp-oneway-0127.png",
+      "image_sha256": "cd34f8e1cadd45f76268ff415abdc3d06563131607de01665efa00d7317b3368",
+      "task_id": "fp-oneway-0127",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 3,
+      "ground_truth_class": "finite_route",
+      "image": "images/fp-oneway-0123.png",
+      "image_sha256": "a9357691a611642ca0cfb9f5c5620d76f855d42182b64830601acd66125c60eb",
+      "task_id": "fp-oneway-0123",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": -1,
+      "ground_truth_class": "unreachable (-1)",
+      "image": "images/fp-oneway-0139.png",
+      "image_sha256": "1cca799c567b54bcb9bb725170700f868fa7bf6ac59bfcd51a603229e54dc212",
+      "task_id": "fp-oneway-0139",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 6,
+      "ground_truth_class": "finite_route",
+      "image": "images/fp-oneway-0133.png",
+      "image_sha256": "6ddfae60c7701766c1656d43c400f9f9f4e9c89c9971838046d48c94d3320915",
+      "task_id": "fp-oneway-0133",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": -1,
+      "ground_truth_class": "unreachable (-1)",
+      "image": "images/fp-oneway-0138.png",
+      "image_sha256": "65649790de27cd289148fe43b778efe8f9320dee4c1bcb55a7fc119887568141",
+      "task_id": "fp-oneway-0138",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 7,
+      "ground_truth_class": "finite_route",
+      "image": "images/fp-oneway-0145.png",
+      "image_sha256": "37d99341902bdc920a93e9e74787c591beb8a59f03a19bcd6c635887edb24d84",
+      "task_id": "fp-oneway-0145",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": -1,
+      "ground_truth_class": "unreachable (-1)",
+      "image": "images/fp-oneway-0148.png",
+      "image_sha256": "8653925b38d2214baeb4053b6ec8fb22cf590c67f12dec52b544a07354c0458d",
+      "task_id": "fp-oneway-0148",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 5,
+      "ground_truth_class": "finite_route",
+      "image": "images/fp-oneway-0141.png",
+      "image_sha256": "a3745d9e116d054306edf48bdebc17b587af18f5e9867b62cbc8aae2817b48de",
+      "task_id": "fp-oneway-0141",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 8,
+      "ground_truth_class": "int:8",
+      "image": "images/fp-multi-0153.png",
+      "image_sha256": "0cc252815b712668c4890876a6c4f9c15168883f1faf24ee965f8bd952fdd478",
+      "task_id": "fp-multi-0153",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 4,
+      "ground_truth_class": "int:4",
+      "image": "images/fp-multi-0155.png",
+      "image_sha256": "afa645832c2c250c5eed482cdaacfdf638ce70b099a83ff07c4a496a7d221567",
+      "task_id": "fp-multi-0155",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth_answer": 7,
+      "ground_truth_class": "int:7",
+      "image": "images/fp-multi-0151.png",
+      "image_sha256": "2adad91282bdbbf29c56590793a325fe8c2cbef74bea4aa5c0240fa04c87ba0c",
+      "task_id": "fp-multi-0151",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 9,
+      "ground_truth_class": "int:9",
+      "image": "images/fp-multi-0162.png",
+      "image_sha256": "195f59e7eeb56b9e95650ec72920d4a4dee909286c02bd1cbcff27a1818bf0b9",
+      "task_id": "fp-multi-0162",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 6,
+      "ground_truth_class": "int:6",
+      "image": "images/fp-multi-0167.png",
+      "image_sha256": "31adcef819376ebabd4bff3343ce70bce8b5821aa42e174b1b0b42eaecefd4a2",
+      "task_id": "fp-multi-0167",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth_answer": 4,
+      "ground_truth_class": "int:4",
+      "image": "images/fp-multi-0168.png",
+      "image_sha256": "33a9c72f131a61ab5ca581d167f0a6de93d18dd5d1a1de6ef7d100b00e7b6e67",
+      "task_id": "fp-multi-0168",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 8,
+      "ground_truth_class": "int:8",
+      "image": "images/fp-multi-0179.png",
+      "image_sha256": "caf32afab69caf274dd373741d86eaf4b912cf8e91d6edbeea4544a36bb94015",
+      "task_id": "fp-multi-0179",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 6,
+      "ground_truth_class": "int:6",
+      "image": "images/fp-multi-0172.png",
+      "image_sha256": "50192d266c1fd86828722c8ea55f6de6d486dfc15b8676274465b1898f373b69",
+      "task_id": "fp-multi-0172",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth_answer": 5,
+      "ground_truth_class": "int:5",
+      "image": "images/fp-multi-0173.png",
+      "image_sha256": "c6eafa04783876ba37d5b36eb2df291ee3d26d224b532d6f660d80bf93f8ebda",
+      "task_id": "fp-multi-0173",
+      "task_type": "multi_floor"
+    }
+  ],
+  "task_count": 54,
+  "task_ids": [
+    "fp-route-0009",
+    "fp-route-0010",
+    "fp-route-0003",
+    "fp-route-0020",
+    "fp-route-0019",
+    "fp-route-0016",
+    "fp-route-0024",
+    "fp-route-0026",
+    "fp-route-0027",
+    "fp-block-0031",
+    "fp-block-0034",
+    "fp-block-0039",
+    "fp-block-0048",
+    "fp-block-0045",
+    "fp-block-0050",
+    "fp-block-0055",
+    "fp-block-0058",
+    "fp-block-0053",
+    "fp-crit-0064",
+    "fp-crit-0065",
+    "fp-crit-0069",
+    "fp-crit-0073",
+    "fp-crit-0078",
+    "fp-crit-0071",
+    "fp-crit-0088",
+    "fp-crit-0086",
+    "fp-crit-0085",
+    "fp-reach-0099",
+    "fp-reach-0094",
+    "fp-reach-0096",
+    "fp-reach-0109",
+    "fp-reach-0105",
+    "fp-reach-0106",
+    "fp-reach-0117",
+    "fp-reach-0114",
+    "fp-reach-0120",
+    "fp-oneway-0125",
+    "fp-oneway-0127",
+    "fp-oneway-0123",
+    "fp-oneway-0139",
+    "fp-oneway-0133",
+    "fp-oneway-0138",
+    "fp-oneway-0145",
+    "fp-oneway-0148",
+    "fp-oneway-0141",
+    "fp-multi-0153",
+    "fp-multi-0155",
+    "fp-multi-0151",
+    "fp-multi-0162",
+    "fp-multi-0167",
+    "fp-multi-0168",
+    "fp-multi-0179",
+    "fp-multi-0172",
+    "fp-multi-0173"
+  ],
+  "tasks_jsonl_sha256": "b40b841482946ca62af4a38ef7e0b3cc2e0ccfa4a17e4ef72ed5e9e1f4e49de7"
+}

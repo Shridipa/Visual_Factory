@@ -1,7 +1,0 @@
-{"difficulty": 1, "discarded_candidates": 1, "id": "fp-crit-0063", "reasons": ["attempt 1: exit room has a single door, unique answer would be trivial"], "seed": 20880514, "task_type": "critical_door"}
-{"difficulty": 1, "discarded_candidates": 1, "id": "fp-crit-0066", "reasons": ["attempt 1: exit room has a single door, unique answer would be trivial"], "seed": 20410589, "task_type": "critical_door"}
-{"difficulty": 1, "discarded_candidates": 1, "id": "fp-crit-0067", "reasons": ["attempt 1: exit room has a single door, unique answer would be trivial"], "seed": 20362553, "task_type": "critical_door"}
-{"difficulty": 2, "discarded_candidates": 1, "id": "fp-crit-0079", "reasons": ["attempt 1: exit room has a single door, unique answer would be trivial"], "seed": 21203200, "task_type": "critical_door"}
-{"difficulty": 3, "discarded_candidates": 1, "id": "fp-crit-0084", "reasons": ["attempt 1: exit room has a single door, unique answer would be trivial"], "seed": 21205787, "task_type": "critical_door"}
-{"difficulty": 3, "discarded_candidates": 1, "id": "fp-crit-0087", "reasons": ["attempt 1: exit room has a single door, unique answer would be trivial"], "seed": 21164827, "task_type": "critical_door"}
-{"difficulty": 1, "discarded_candidates": 1, "id": "fp-multi-0156", "reasons": ["attempt 1: cross-floor route is too short to test floor integration"], "seed": 21128339, "task_type": "multi_floor"}
