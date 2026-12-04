@@ -250,7 +250,7 @@ def score_predictions(ground_truth_records: list[dict[str, Any]], prediction_rec
     return {"overall": _summarize_group(rows), "by_task_type": type_summaries, "by_difficulty": {k: _summarize_group(v) for k, v in sorted(by_diff.items())}, "by_cell": {k: _summarize_group(v) for k, v in sorted(by_cell.items())}, "by_class": class_summaries, "records": rows}
 
 
-def select_stratified_18_v2(dataset_dir: str | Path = "tasks/pilot", *, seed: int = DEFAULT_SELECTION_SEED) -> dict[str, Any]:
+def select_stratified_18_v2(dataset_dir: str | Path = "tasks/pilot_v2", *, seed: int = DEFAULT_SELECTION_SEED) -> dict[str, Any]:
     ds_path = Path(dataset_dir)
     tasks_path = ds_path / "tasks.jsonl"
     tasks_sha = sha256_file(tasks_path)

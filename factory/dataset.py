@@ -35,7 +35,7 @@ from .templates import (
 from .validate_ml import validate_task
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "pilot.json"
+DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "pilot_v2.json"
 
 
 def canonical_json(data: Any) -> str:
@@ -137,7 +137,7 @@ def check_determinism(record: dict[str, Any], difficulty_config: dict[str, Any])
     return True, ""
 
 
-def generate_dataset(config_path: str | Path = DEFAULT_CONFIG, output_dir: str | Path = "tasks/pilot", *, quiet: bool = False) -> dict[str, Any]:
+def generate_dataset(config_path: str | Path = DEFAULT_CONFIG, output_dir: str | Path = "tasks/pilot_v2", *, quiet: bool = False) -> dict[str, Any]:
     config = json.loads(Path(config_path).read_text(encoding="utf-8"))
     out = Path(output_dir)
     images_dir, scenes_dir = out / "images", out / "scenes"
@@ -332,7 +332,7 @@ def _build_report(
     }
 
 
-def verify_dataset(directory: str | Path = "tasks/pilot") -> dict[str, Any]:
+def verify_dataset(directory: str | Path = "tasks/pilot_v2") -> dict[str, Any]:
     out = Path(directory)
     records = load_tasks(out / "tasks.jsonl")
     problems: list[str] = []
@@ -386,7 +386,7 @@ def verify_dataset(directory: str | Path = "tasks/pilot") -> dict[str, Any]:
 def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Visual Task Factory dataset tooling")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG), help="dataset config JSON")
-    parser.add_argument("--out", default="tasks/pilot", help="output directory")
+    parser.add_argument("--out", default="tasks/pilot_v2", help="output directory")
     parser.add_argument("--verify", action="store_true", help="verify an existing dataset instead")
     parser.add_argument("--quiet", action="store_true", help="suppress per-cell progress")
     args = parser.parse_args(list(argv) if argv is not None else None)

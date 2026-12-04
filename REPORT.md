@@ -41,7 +41,7 @@ Each dataset contains **`180` tasks** (`6` task types × `3` difficulties × `10
 
 - **Automated Validation Gates (`AUDIT.md`, `tests/`):** Automated structural, geometry, minimum wall-margin clearance, arrow/symbol visibility, independent NetworkX cross-checks, and solver agreement suites pass across frozen datasets (`tasks/pilot_v2/` SHA-256 `873cb5b2804e89100a29238ba1f0fddfb3ad396418dcdd2b3095e31519f39d49`).
 - **Perceptual Solvability Proof (`results/m3_11/M3_11_REPORT.md`):** Using separated doorway ROI perception channels + graph integrity validation + NetworkX solver dispatch, even the small local `qwen3-vl:4b-instruct` checkpoint achieves **`180/180` (`100.00%`)** on `pilot_v2` and **`178/180` (`98.89%`)** on unseen `confirm_v1`, proving the rendered images carry clean, unambiguous visual evidence.
-- **Forensic Audit Discipline (`results/m3_10_forensic_audit/`):** An earlier forensic audit uncovered horizontal `D3` doorway artifacts, `29` false-positive one-way predictions, validator bypasses, and decoding nondeterminism in `M3.9`, which `M3.11` resolved via separated visual channels, explicit `"uncertain"` states, mandatory integrity gating, and `temperature=0.0, seed=42` decoding.
+- **Forensic Audit Discipline (M3.10 → M3.11):** An earlier forensic audit uncovered horizontal `D3` doorway artifacts, `29` false-positive one-way predictions, validator bypasses, and decoding nondeterminism in `M3.9`, which `M3.11` resolved via separated visual channels, explicit `"uncertain"` states, mandatory integrity gating, and `temperature=0.0, seed=42` decoding.
 
 ---
 

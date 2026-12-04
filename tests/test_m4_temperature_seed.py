@@ -84,7 +84,7 @@ def test_run_evaluation_records_temperature_seed_and_isolates_run_tags(tmp_path:
     out_dir = tmp_path / "repeat"
     ev = FakeEval()
     s1 = run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=out_dir,
         provider="ollama",
         model="qwen3-vl:4b-instruct",
@@ -101,7 +101,7 @@ def test_run_evaluation_records_temperature_seed_and_isolates_run_tags(tmp_path:
 
     # Same run_tag should hit cache (0 new calls); new run_tag must execute fresh calls.
     run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=out_dir,
         provider="ollama",
         model="qwen3-vl:4b-instruct",
@@ -114,7 +114,7 @@ def test_run_evaluation_records_temperature_seed_and_isolates_run_tags(tmp_path:
     assert ev.calls == 2
 
     run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=out_dir,
         provider="ollama",
         model="qwen3-vl:4b-instruct",

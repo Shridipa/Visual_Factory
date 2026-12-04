@@ -18,10 +18,7 @@ env/
 .env
 .env.*
 !.env.example
-results/*
-!results/m3_11/
-!results/m4_multi_model/
-tasks/pilot_baseline_pre_correction/
+results/demo_*/
 *.docx
 *.tmp
 

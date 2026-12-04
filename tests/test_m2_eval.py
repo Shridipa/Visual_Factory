@@ -23,7 +23,7 @@ def test_blinded_task_never_exposes_ground_truth_fields() -> None:
 
 
 def test_load_blinded_tasks_from_frozen_pilot() -> None:
-    tasks = load_blinded_tasks("tasks/pilot")
+    tasks = load_blinded_tasks("tasks/pilot_v2")
     assert len(tasks) == 180
     assert all(task.image_path.exists() for task in tasks)
     assert all(task.question.strip() for task in tasks)
@@ -239,7 +239,7 @@ def test_run_evaluation_resumable_with_mock_evaluator(tmp_path: Path) -> None:
     out_dir = tmp_path / "results"
     ev = CountingEvaluator()
     summary1 = run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=out_dir,
         limit=4,
         evaluator=ev,  # type: ignore[arg-type]
@@ -252,7 +252,7 @@ def test_run_evaluation_resumable_with_mock_evaluator(tmp_path: Path) -> None:
 
     # Second run should hit cache for all 4 tasks and make 0 calls.
     summary2 = run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=out_dir,
         limit=4,
         evaluator=ev,  # type: ignore[arg-type]
@@ -280,7 +280,7 @@ def test_one_per_type_selects_six_distinct_task_types(tmp_path: Path) -> None:
 
     ev = CountingEvaluator()
     summary = run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=tmp_path / "smoke",
         one_per_type=True,
         evaluator=ev,  # type: ignore[arg-type]
@@ -406,7 +406,7 @@ def test_openrouter_http_error_and_provider_cache_isolation(
     assert k_gem != k_or
 
     dry = run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=tmp_path / "or_dry",
         provider="openrouter",
         one_per_type=True,
@@ -494,7 +494,7 @@ def test_question_only_condition_and_stratified_18(
 
     ev = OpenRouterEvaluator(max_retries=0, http_post=ok_post)
     summary_qo = run_evaluation(
-        dataset_dir="tasks/pilot",
+        dataset_dir="tasks/pilot_v2",
         output_dir=tmp_path / "qo",
         provider="openrouter",
         condition="question_only",
@@ -542,8 +542,8 @@ def test_select_stratified_18_v2_is_deterministic_and_class_diverse(
     from eval.core import SYSTEM_INSTRUCTION
     from eval.core import select_stratified_18_v2
 
-    sel1 = select_stratified_18_v2("tasks/pilot", seed=20261125)
-    sel2 = select_stratified_18_v2("tasks/pilot", seed=20261125)
+    sel1 = select_stratified_18_v2("tasks/pilot_v2", seed=20261125)
+    sel2 = select_stratified_18_v2("tasks/pilot_v2", seed=20261125)
     assert sel1 == sel2
     assert sel1["task_count"] == 18
     assert len(set(sel1["task_ids"])) == 18
@@ -597,7 +597,7 @@ def test_select_stratified_18_v2_is_deterministic_and_class_diverse(
 
         ev = OpenRouterEvaluator(max_retries=0, http_post=_post)
         run_evaluation(
-            dataset_dir="tasks/pilot",
+            dataset_dir="tasks/pilot_v2",
             output_dir=tmp_path / cond,
             provider="openrouter",
             condition=cond,
