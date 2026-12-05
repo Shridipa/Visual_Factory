@@ -86,6 +86,6 @@
 ## 6. Execution & Reproducibility Commands
 
 ```bash
-python -m pytest -q tests/test_m311_engineering.py
+python -m pytest -q tests/test_eval.py
 python -m eval.m311 --dataset tasks/confirm_v1 --out results/m3_11/confirm_predictions.jsonl
 ```

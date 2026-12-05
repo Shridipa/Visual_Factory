@@ -649,9 +649,9 @@ python -m eval.benchmark run-cloud  # run Gemini arms
 
 | Check | Result |
 |---|---|
-| `python -m pytest -q` | **180 passed** in `49.88s` (`0` failed, `0` skipped) |
-| `python -m tests.test_mutation` | **6/6 mutants killed** (`mutation_score = 1.0`) |
-| `ruff check factory eval tests/test_mutation.py tests/__init__.py` | **All checks passed!** (`0` errors, `0` comments in `factory/` & `eval/`) |
+| `python -m pytest -q` | **180 passed** in `128.03s` (`0` failed, `0` skipped) |
+| `python -m pytest -q tests/test_eval.py -k mutation` | **6/6 mutants killed** (`mutation_score = 1.0`) |
+| `ruff check factory eval tests` | **All checks passed!** (`0` errors, `0` comments in `factory/` & `eval/`) |
 | `verify_dataset("tasks/pilot_v2")` & `verify_dataset("tasks/confirm_v1")` | **180/180** and **180/180** verified (`ok: true`, `0` problems) |
 | `eval.benchmark demo --render-figure` | `3/3` SHA-256 & NetworkX verified (`5`, `4`, `7`); rendered `fig5_case_studies.png` |
 | `eval.benchmark analyze` | Exact SHA-256 parity across `M4_REPORT.md` and CSV deliverables; figures regenerated cleanly |
@@ -686,9 +686,9 @@ python -m eval.benchmark run-cloud  # run Gemini arms
 
 ## 17. Mutation Testing & Validation Log
 
-### Mutation Suite (`tests/test_mutation.py`)
+### Mutation Suite (`tests/test_eval.py`)
 
-Command: `python -m tests.test_mutation` (also executed inside `python -m pytest -q`)
+Command: `python -m pytest -q tests/test_eval.py -k mutation` (also executed inside `python -m pytest -q`)
 
 | Mutant | Defect Injected | Baseline | Killed? | Gate / Check Triggered |
 |---|---|---|---|---|
@@ -705,12 +705,12 @@ Command: `python -m tests.test_mutation` (also executed inside `python -m pytest
 
 - **M3.9 → M3.11 Perception & Integrity Fixes:** Separated doorway crops (`badge_crop`, masked `36×36` `4×` LANCZOS `blocked_crop`, masked `64×64` `3×` LANCZOS `arrow_crop`) eliminated `28` horizontal-`D3` false-positive blocked predictions; mandatory graph integrity gate blocked unsafe solves and improved `pilot_v2` strict E2E accuracy from `163/180` (`90.56%`) to `180/180` (`100.00%`) and `confirm_v1` to `178/180` (`98.89%`).
 - **Determinism & Replay Locks:** Fixed `temperature=0.0, seed=42` decoding reduced crop diffs to `0` (`14/14` repeatability suite; `54/54 = 100.00%` exact direct-VLM repeatability across Run 1 vs Run 2).
-- **Latest Repository Verification Snapshot (2026-12-04):**
-  - `ruff check factory eval tests/test_mutation.py tests/__init__.py` → `All checks passed!`
-  - `python -m tests.test_mutation` → `6/6` killed (`mutation_score = 1.0`)
+- **Latest Repository Verification Snapshot (2026-12-05):**
+  - `ruff check factory eval tests` → `All checks passed!`
+  - `python -m pytest -q tests/test_eval.py -k mutation` → `1 passed` (`6/6` mutants killed, `mutation_score = 1.0`)
+  - `python -m pytest -q` → `180 passed in 128.03s` (`tests/test_factory.py` + `tests/test_eval.py`)
   - `verify_dataset("tasks/pilot_v2")` & `verify_dataset("tasks/confirm_v1")` → `180/180` & `180/180` (`ok: true`)
-  - `python -m eval.benchmark demo --render-figure` → `3/3` hashes & live NetworkX verified; updated `results/m4_multi_model/figures/fig5_case_studies.png`
-  - `python -m pytest -q` → `180 passed in 49.88s`
+  - `python -m eval.benchmark demo --render-figure` → `3/3` hashes & live NetworkX verified; `results/m4_multi_model/figures/fig5_case_studies.png`
   - *Note:* Docker build (`Dockerfile`) has not yet been runtime-verified on this Windows host because Docker Engine is not installed locally.
 
 ---
