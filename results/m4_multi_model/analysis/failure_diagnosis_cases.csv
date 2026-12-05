@@ -1,0 +1,158 @@
+arm,task_id,task_type,difficulty,ground_truth,predicted,state,diagnosis_category,diagnosis_detail,raw_response_snippet
+gemini_3_5_flash_lite_strat18,fp-route-0001,shortest_route,d1,5,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 5),"To travel from Room E to Exit E1: - From Room E, go through door D4 into Room D (1 door) - From Room D, go through door D3 into Room B (2 doors) - From Room B, go through door D2 i"
+gemini_3_5_flash_lite_strat18,fp-route-0021,shortest_route,d3,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+gemini_3_5_flash_lite_strat18,fp-reach-0111,reachable_rooms,d3,12,11,completed,off_by_one_counting,Numeric answer off by 1 (11 vs GT 12),11
+gemini_3_5_flash_lite_strat18,fp-oneway-0121,one_way_doors,d1,4,3,completed,oneway_reversal_trap,"Predicted 3 matches undirected route (3), traversing one-way arrow backwards",To find the fewest doors needed to reach Exit E1 from Room D:  1. **Room D**: Exit or enter through doors.    - Connected to **C** via D1 (two-way).    - Connected to **F** via D2 
+gemini_3_5_flash_lite_strat18,fp-oneway-0131,one_way_doors,d2,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),To find the minimum number of doors to travel from Room E to Exit E1:  1. **Room E** connects via door **D10** to **Room F** (or via **D7** to **Room I**). Let's check **D7**: D7 h
+gemini_3_5_flash_lite_strat18,fp-oneway-0141,one_way_doors,d3,5,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT 5),To find the minimum number of doors a person must pass through to travel from Room H to Exit E1:  1. **Start:** Room H 2. **Path options from Room H:**    - Through **D2** into Roo
+gemini_3_5_flash_lite_strat18,fp-multi-0151,multi_floor,d1,7,8,completed,off_by_one_counting,Numeric answer off by 1 (8 vs GT 7),"To reach Exit E1 from Room F on Floor 1: 1. From Room F, go through door D6 to Room G (1 connection). 2. From Room G, go through door D5 to the outside/corridor area leading to E1,"
+gemini_2_5_flash_strat18,fp-route-0001,shortest_route,d1,5,3,completed,other_spatial_reasoning,Mismatch on shortest_route (3 vs GT 5),"To find the minimum number of doors a person must pass through to travel from Room E to Exit E1, let's trace the possible paths and count only the doors (D#). Exit E1 is the destin"
+gemini_2_5_flash_strat18,fp-route-0011,shortest_route,d2,3,2,completed,off_by_one_counting,Numeric answer off by 1 (2 vs GT 3),"To find the fewest doors from Room H to Exit E1, we trace the possible paths:  1.  **Start in Room H.** 2.  From **H**, the only way out is through **D2** to **Room E**. (1 door)  "
+gemini_2_5_flash_strat18,fp-route-0021,shortest_route,d3,4,,parse_failure,output_format_error,no_integer_found,"To find the minimum number of doors to travel from Room I to Exit E1, we need to trace the shortest path, considering blocked doors (D1, D3). Each labeled door counts as one connec"
+gemini_2_5_flash_strat18,fp-crit-0061,critical_door,d1,3,2,completed,off_by_one_counting,Numeric answer off by 1 (2 vs GT 3),The goal is to find the number of interior doors whose closure alone would cut off Room F from Exit E1.  Let's trace the possible paths from Room F to Exit E1:  1.  **From F to E**
+gemini_2_5_flash_strat18,fp-crit-0071,critical_door,d2,0,2,completed,other_spatial_reasoning,Mismatch on critical_door (2 vs GT 0),"To determine the critical interior doors, we need to find all possible paths from Room H to Exit E1 (which is located in Room B). A door is critical if blocking it makes Exit E1 un"
+gemini_2_5_flash_strat18,fp-crit-0081,critical_door,d3,0,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 0),"To determine the critical interior doors, we need to find all paths from Room H to Exit E1 (which is located in Room L). A door is critical if blocking it makes E1 unreachable from"
+gemini_2_5_flash_strat18,fp-reach-0111,reachable_rooms,d3,12,1,completed,other_spatial_reasoning,Mismatch on reachable_rooms (1 vs GT 12),"To determine the number of rooms reachable from Room G within 6 door transitions, we will perform a Breadth-First Search (BFS). We must exclude the starting room (G) from the count"
+gemini_2_5_flash_strat18,fp-oneway-0121,one_way_doors,d1,4,3,completed,oneway_reversal_trap,"Predicted 3 matches undirected route (3), traversing one-way arrow backwards","To find the fewest doors needed to reach Exit E1 from Room D, we will trace possible paths and count the doors, paying attention to one-way doors.  Here are the connections and the"
+gemini_2_5_flash_strat18,fp-oneway-0131,one_way_doors,d2,4,1,completed,other_spatial_reasoning,Mismatch on one_way_doors (1 vs GT 4),"To find the minimum number of doors to travel from Room E to Exit E1, we need to find the shortest path from Room E to Room I (as Exit E1 is connected to Room I). We will consider "
+gemini_2_5_flash_strat18,fp-oneway-0141,one_way_doors,d3,5,,parse_failure,output_format_error,no_integer_found,"To find the minimum number of doors from Room H to Exit E1, we will use a Breadth-First Search (BFS) approach, counting each door as one connection. We must respect one-way doors a"
+gemini_2_5_flash_strat18,fp-multi-0151,multi_floor,d1,7,4,completed,multi_floor_connectivity,Multi-floor error (4 vs GT 7) across 2 floors,"To find the minimum number of connections from Room F on Floor 1 to Exit E1 on Floor 0, we need to trace the shortest path, counting each door and staircase as one connection.  **S"
+gemini_2_5_flash_strat18,fp-multi-0161,multi_floor,d2,7,8,completed,off_by_one_counting,Numeric answer off by 1 (8 vs GT 7),"To find the minimum number of connections from Room I (Floor 1) to Exit E1 (Floor 0), we trace the path step-by-step, counting each door and staircase as one connection. Blocked do"
+gemini_2_5_flash_strat18,fp-multi-0171,multi_floor,d3,6,1,completed,multi_floor_connectivity,Multi-floor error (1 vs GT 6) across 3 floors,"To find the minimum number of connections from Room L on Floor 2 to Exit E1 on Floor 0, we need to trace the shortest path, counting each door and staircase as one connection.  **S"
+gemini_3_5_flash_54_iq,fp-route-0003,shortest_route,d1,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),"To travel from Room E to Exit E1, a person must follow this route:  1. Pass through **D4** (Room E → Room B) 2. Pass through **D3** (Room B → Room C) 3. Pass through **D2** (Room C"
+gemini_3_5_flash_54_iq,fp-route-0009,shortest_route,d1,3,2,completed,off_by_one_counting,Numeric answer off by 1 (2 vs GT 3),"To reach Exit E1 from Room B, you need to pass through **2** doors:  1. **D3** (from Room B to Room E) 2. **D4** (from Room E to Room F)  2"
+gemini_3_5_flash_54_iq,fp-route-0010,shortest_route,d1,5,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 5),"To reach Exit E1 from Room B, the shortest path goes through the following doors:  1. **D5** (from Room B to Room A) 2. **D3** (from Room A to Room C) 3. **D2** (from Room C to Roo"
+gemini_3_5_flash_54_iq,fp-route-0016,shortest_route,d2,2,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 2),"To reach Exit E1 from Room E, you only need to pass through **1** door (Door D4 into Room D, where Exit E1 is located).  **1**"
+gemini_3_5_flash_54_iq,fp-route-0019,shortest_route,d2,5,3,completed,other_spatial_reasoning,Mismatch on shortest_route (3 vs GT 5),"To reach Exit E1 from Room I, the shortest valid path is:  1. **Room I** $\rightarrow$ Pass through **D7** into **Room E** 2. **Room E** $\rightarrow$ Pass through **D9** into **Ro"
+gemini_3_5_flash_54_iq,fp-route-0020,shortest_route,d2,3,2,completed,off_by_one_counting,Numeric answer off by 1 (2 vs GT 3),2
+gemini_3_5_flash_54_iq,fp-route-0026,shortest_route,d3,3,2,completed,off_by_one_counting,Numeric answer off by 1 (2 vs GT 3),"To travel from Room M to Exit E1, the shortest path is:  1. **Room M** $\rightarrow$ **Room L** (via door **D11**) 2. **Room L** $\rightarrow$ **Room K** (via door **D9**) 3. **Roo"
+gemini_3_5_flash_54_iq,fp-route-0027,shortest_route,d3,6,5,completed,off_by_one_counting,Numeric answer off by 1 (5 vs GT 6),"To travel from **Room M** to **Exit E1**, the shortest path passes through the following doors:  1. **D7** (Room M → Room L) 2. **D6** (Room L → Room H) 3. **D2** (Room H → Room I)"
+qwen3_vl_4b_instruct_180_iq,fp-route-0001,shortest_route,d1,5,3,completed,other_spatial_reasoning,Mismatch on shortest_route (3 vs GT 5),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0002,shortest_route,d1,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0003,shortest_route,d1,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0004,shortest_route,d1,5,2,completed,other_spatial_reasoning,Mismatch on shortest_route (2 vs GT 5),2
+qwen3_vl_4b_instruct_180_iq,fp-route-0005,shortest_route,d1,5,3,completed,other_spatial_reasoning,Mismatch on shortest_route (3 vs GT 5),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0006,shortest_route,d1,5,3,completed,other_spatial_reasoning,Mismatch on shortest_route (3 vs GT 5),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0007,shortest_route,d1,4,2,completed,other_spatial_reasoning,Mismatch on shortest_route (2 vs GT 4),2
+qwen3_vl_4b_instruct_180_iq,fp-route-0010,shortest_route,d1,5,2,completed,other_spatial_reasoning,Mismatch on shortest_route (2 vs GT 5),2
+qwen3_vl_4b_instruct_180_iq,fp-route-0011,shortest_route,d2,3,2,completed,off_by_one_counting,Numeric answer off by 1 (2 vs GT 3),2
+qwen3_vl_4b_instruct_180_iq,fp-route-0012,shortest_route,d2,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0013,shortest_route,d2,2,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 2),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0014,shortest_route,d2,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0016,shortest_route,d2,2,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 2),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0017,shortest_route,d2,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0018,shortest_route,d2,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0019,shortest_route,d2,5,3,completed,other_spatial_reasoning,Mismatch on shortest_route (3 vs GT 5),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0020,shortest_route,d2,3,2,completed,off_by_one_counting,Numeric answer off by 1 (2 vs GT 3),2
+qwen3_vl_4b_instruct_180_iq,fp-route-0021,shortest_route,d3,4,5,completed,off_by_one_counting,Numeric answer off by 1 (5 vs GT 4),5
+qwen3_vl_4b_instruct_180_iq,fp-route-0022,shortest_route,d3,2,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 2),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0023,shortest_route,d3,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-route-0024,shortest_route,d3,2,4,completed,other_spatial_reasoning,Mismatch on shortest_route (4 vs GT 2),4
+qwen3_vl_4b_instruct_180_iq,fp-route-0025,shortest_route,d3,4,5,completed,off_by_one_counting,Numeric answer off by 1 (5 vs GT 4),5
+qwen3_vl_4b_instruct_180_iq,fp-route-0027,shortest_route,d3,6,4,completed,other_spatial_reasoning,Mismatch on shortest_route (4 vs GT 6),4
+qwen3_vl_4b_instruct_180_iq,fp-route-0030,shortest_route,d3,3,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 3),4
+qwen3_vl_4b_instruct_180_iq,fp-block-0032,blocked_door,d1,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0034,blocked_door,d1,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0036,blocked_door,d1,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0038,blocked_door,d1,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0040,blocked_door,d1,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0042,blocked_door,d2,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0046,blocked_door,d2,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0048,blocked_door,d2,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0050,blocked_door,d2,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0052,blocked_door,d3,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0056,blocked_door,d3,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0058,blocked_door,d3,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-block-0060,blocked_door,d3,Yes,No,completed,other_spatial_reasoning,Mismatch on blocked_door (No vs GT Yes),No
+qwen3_vl_4b_instruct_180_iq,fp-crit-0061,critical_door,d1,3,0,completed,other_spatial_reasoning,Mismatch on critical_door (0 vs GT 3),0
+qwen3_vl_4b_instruct_180_iq,fp-crit-0062,critical_door,d1,0,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 0),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0063,critical_door,d1,0,2,completed,blocked_door_trap,"Predicted 2 matches unblocked baseline (2), ignoring red-X blockage",2
+qwen3_vl_4b_instruct_180_iq,fp-crit-0064,critical_door,d1,0,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 0),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0065,critical_door,d1,2,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 2),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0066,critical_door,d1,0,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 0),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0067,critical_door,d1,2,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 2),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0068,critical_door,d1,D4,D2,completed,other_spatial_reasoning,Mismatch on critical_door (D2 vs GT D4),D2
+qwen3_vl_4b_instruct_180_iq,fp-crit-0070,critical_door,d1,D2,D1,completed,other_spatial_reasoning,Mismatch on critical_door (D1 vs GT D2),D1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0071,critical_door,d2,0,2,completed,other_spatial_reasoning,Mismatch on critical_door (2 vs GT 0),2
+qwen3_vl_4b_instruct_180_iq,fp-crit-0073,critical_door,d2,3,1,completed,other_spatial_reasoning,Mismatch on critical_door (1 vs GT 3),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0075,critical_door,d2,2,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 2),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0076,critical_door,d2,0,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 0),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0079,critical_door,d2,0,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 0),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0081,critical_door,d3,0,2,completed,blocked_door_trap,"Predicted 2 matches unblocked baseline (2), ignoring red-X blockage",2
+qwen3_vl_4b_instruct_180_iq,fp-crit-0083,critical_door,d3,3,1,completed,other_spatial_reasoning,Mismatch on critical_door (1 vs GT 3),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0084,critical_door,d3,2,0,completed,other_spatial_reasoning,Mismatch on critical_door (0 vs GT 2),0
+qwen3_vl_4b_instruct_180_iq,fp-crit-0085,critical_door,d3,0,2,completed,other_spatial_reasoning,Mismatch on critical_door (2 vs GT 0),2
+qwen3_vl_4b_instruct_180_iq,fp-crit-0086,critical_door,d3,4,1,completed,other_spatial_reasoning,Mismatch on critical_door (1 vs GT 4),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0087,critical_door,d3,2,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 2),1
+qwen3_vl_4b_instruct_180_iq,fp-crit-0089,critical_door,d3,D2,D13,completed,other_spatial_reasoning,Mismatch on critical_door (D13 vs GT D2),D13
+qwen3_vl_4b_instruct_180_iq,fp-crit-0090,critical_door,d3,3,1,completed,other_spatial_reasoning,Mismatch on critical_door (1 vs GT 3),1
+qwen3_vl_4b_instruct_180_iq,fp-reach-0092,reachable_rooms,d1,3,5,completed,other_spatial_reasoning,Mismatch on reachable_rooms (5 vs GT 3),5
+qwen3_vl_4b_instruct_180_iq,fp-reach-0093,reachable_rooms,d1,2,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 2),3
+qwen3_vl_4b_instruct_180_iq,fp-reach-0094,reachable_rooms,d1,5,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 5),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0095,reachable_rooms,d1,1,3,completed,other_spatial_reasoning,Mismatch on reachable_rooms (3 vs GT 1),3
+qwen3_vl_4b_instruct_180_iq,fp-reach-0097,reachable_rooms,d1,5,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 5),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0099,reachable_rooms,d1,2,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 2),3
+qwen3_vl_4b_instruct_180_iq,fp-reach-0100,reachable_rooms,d1,5,0,completed,other_spatial_reasoning,Mismatch on reachable_rooms (0 vs GT 5),0
+qwen3_vl_4b_instruct_180_iq,fp-reach-0101,reachable_rooms,d2,2,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 2),1
+qwen3_vl_4b_instruct_180_iq,fp-reach-0102,reachable_rooms,d2,7,4,completed,other_spatial_reasoning,Mismatch on reachable_rooms (4 vs GT 7),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0103,reachable_rooms,d2,2,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 2),3
+qwen3_vl_4b_instruct_180_iq,fp-reach-0105,reachable_rooms,d2,8,7,completed,off_by_one_counting,Numeric answer off by 1 (7 vs GT 8),7
+qwen3_vl_4b_instruct_180_iq,fp-reach-0106,reachable_rooms,d2,2,4,completed,other_spatial_reasoning,Mismatch on reachable_rooms (4 vs GT 2),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0107,reachable_rooms,d2,2,1,completed,off_by_one_counting,Numeric answer off by 1 (1 vs GT 2),1
+qwen3_vl_4b_instruct_180_iq,fp-reach-0108,reachable_rooms,d2,7,4,completed,other_spatial_reasoning,Mismatch on reachable_rooms (4 vs GT 7),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0109,reachable_rooms,d2,7,4,completed,other_spatial_reasoning,Mismatch on reachable_rooms (4 vs GT 7),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0110,reachable_rooms,d2,8,10,completed,other_spatial_reasoning,Mismatch on reachable_rooms (10 vs GT 8),10
+qwen3_vl_4b_instruct_180_iq,fp-reach-0111,reachable_rooms,d3,12,10,completed,other_spatial_reasoning,Mismatch on reachable_rooms (10 vs GT 12),10
+qwen3_vl_4b_instruct_180_iq,fp-reach-0112,reachable_rooms,d3,11,6,completed,other_spatial_reasoning,Mismatch on reachable_rooms (6 vs GT 11),6
+qwen3_vl_4b_instruct_180_iq,fp-reach-0114,reachable_rooms,d3,2,4,completed,other_spatial_reasoning,Mismatch on reachable_rooms (4 vs GT 2),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0115,reachable_rooms,d3,9,6,completed,other_spatial_reasoning,Mismatch on reachable_rooms (6 vs GT 9),6
+qwen3_vl_4b_instruct_180_iq,fp-reach-0116,reachable_rooms,d3,5,6,completed,off_by_one_counting,Numeric answer off by 1 (6 vs GT 5),6
+qwen3_vl_4b_instruct_180_iq,fp-reach-0118,reachable_rooms,d3,9,10,completed,off_by_one_counting,Numeric answer off by 1 (10 vs GT 9),10
+qwen3_vl_4b_instruct_180_iq,fp-reach-0119,reachable_rooms,d3,6,4,completed,other_spatial_reasoning,Mismatch on reachable_rooms (4 vs GT 6),4
+qwen3_vl_4b_instruct_180_iq,fp-reach-0120,reachable_rooms,d3,12,10,completed,other_spatial_reasoning,Mismatch on reachable_rooms (10 vs GT 12),10
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0121,one_way_doors,d1,4,3,completed,oneway_reversal_trap,"Predicted 3 matches undirected route (3), traversing one-way arrow backwards",3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0124,one_way_doors,d1,4,3,completed,oneway_reversal_trap,"Predicted 3 matches undirected route (3), traversing one-way arrow backwards",3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0126,one_way_doors,d1,-1,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT -1),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0127,one_way_doors,d1,-1,3,completed,oneway_reversal_trap,"Predicted 3 matches undirected route (3), traversing one-way arrow backwards",3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0128,one_way_doors,d1,-1,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT -1),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0129,one_way_doors,d1,-1,3,completed,oneway_reversal_trap,"Predicted 3 matches undirected route (3), traversing one-way arrow backwards",3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0130,one_way_doors,d1,4,3,completed,oneway_reversal_trap,"Predicted 3 matches undirected route (3), traversing one-way arrow backwards",3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0131,one_way_doors,d2,4,3,completed,off_by_one_counting,Numeric answer off by 1 (3 vs GT 4),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0132,one_way_doors,d2,6,-1,completed,other_spatial_reasoning,Mismatch on one_way_doors (-1 vs GT 6),-1
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0133,one_way_doors,d2,6,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT 6),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0136,one_way_doors,d2,-1,4,completed,other_spatial_reasoning,Mismatch on one_way_doors (4 vs GT -1),4
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0137,one_way_doors,d2,-1,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT -1),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0138,one_way_doors,d2,-1,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT -1),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0139,one_way_doors,d2,-1,6,completed,other_spatial_reasoning,Mismatch on one_way_doors (6 vs GT -1),6
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0140,one_way_doors,d2,3,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 3),4
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0142,one_way_doors,d3,5,4,completed,oneway_reversal_trap,"Predicted 4 matches undirected route (4), traversing one-way arrow backwards",4
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0144,one_way_doors,d3,5,4,completed,oneway_reversal_trap,"Predicted 4 matches undirected route (4), traversing one-way arrow backwards",4
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0145,one_way_doors,d3,7,5,completed,oneway_reversal_trap,"Predicted 5 matches undirected route (5), traversing one-way arrow backwards",5
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0146,one_way_doors,d3,-1,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT -1),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0147,one_way_doors,d3,-1,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT -1),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0148,one_way_doors,d3,-1,5,completed,other_spatial_reasoning,Mismatch on one_way_doors (5 vs GT -1),5
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0149,one_way_doors,d3,-1,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT -1),3
+qwen3_vl_4b_instruct_180_iq,fp-oneway-0150,one_way_doors,d3,8,3,completed,other_spatial_reasoning,Mismatch on one_way_doors (3 vs GT 8),3
+qwen3_vl_4b_instruct_180_iq,fp-multi-0151,multi_floor,d1,7,4,completed,multi_floor_connectivity,Multi-floor error (4 vs GT 7) across 2 floors,4
+qwen3_vl_4b_instruct_180_iq,fp-multi-0152,multi_floor,d1,8,5,completed,multi_floor_connectivity,Multi-floor error (5 vs GT 8) across 2 floors,5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0153,multi_floor,d1,8,5,completed,multi_floor_connectivity,Multi-floor error (5 vs GT 8) across 2 floors,5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0154,multi_floor,d1,6,5,completed,off_by_one_counting,Numeric answer off by 1 (5 vs GT 6),5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0155,multi_floor,d1,4,5,completed,off_by_one_counting,Numeric answer off by 1 (5 vs GT 4),5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0156,multi_floor,d1,7,4,completed,multi_floor_connectivity,Multi-floor error (4 vs GT 7) across 2 floors,4
+qwen3_vl_4b_instruct_180_iq,fp-multi-0157,multi_floor,d1,9,5,completed,multi_floor_connectivity,Multi-floor error (5 vs GT 9) across 2 floors,5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0159,multi_floor,d1,3,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 3),4
+qwen3_vl_4b_instruct_180_iq,fp-multi-0160,multi_floor,d1,5,4,completed,off_by_one_counting,Numeric answer off by 1 (4 vs GT 5),4
+qwen3_vl_4b_instruct_180_iq,fp-multi-0161,multi_floor,d2,7,5,completed,multi_floor_connectivity,Multi-floor error (5 vs GT 7) across 2 floors,5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0162,multi_floor,d2,9,6,completed,multi_floor_connectivity,Multi-floor error (6 vs GT 9) across 2 floors,6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0163,multi_floor,d2,5,6,completed,off_by_one_counting,Numeric answer off by 1 (6 vs GT 5),6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0164,multi_floor,d2,3,7,completed,multi_floor_connectivity,Multi-floor error (7 vs GT 3) across 2 floors,7
+qwen3_vl_4b_instruct_180_iq,fp-multi-0165,multi_floor,d2,5,6,completed,off_by_one_counting,Numeric answer off by 1 (6 vs GT 5),6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0166,multi_floor,d2,5,6,completed,off_by_one_counting,Numeric answer off by 1 (6 vs GT 5),6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0168,multi_floor,d2,4,5,completed,off_by_one_counting,Numeric answer off by 1 (5 vs GT 4),5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0169,multi_floor,d2,4,5,completed,off_by_one_counting,Numeric answer off by 1 (5 vs GT 4),5
+qwen3_vl_4b_instruct_180_iq,fp-multi-0170,multi_floor,d2,5,6,completed,off_by_one_counting,Numeric answer off by 1 (6 vs GT 5),6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0171,multi_floor,d3,6,7,completed,off_by_one_counting,Numeric answer off by 1 (7 vs GT 6),7
+qwen3_vl_4b_instruct_180_iq,fp-multi-0173,multi_floor,d3,5,6,completed,off_by_one_counting,Numeric answer off by 1 (6 vs GT 5),6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0175,multi_floor,d3,8,6,completed,multi_floor_connectivity,Multi-floor error (6 vs GT 8) across 3 floors,6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0176,multi_floor,d3,7,6,completed,off_by_one_counting,Numeric answer off by 1 (6 vs GT 7),6
+qwen3_vl_4b_instruct_180_iq,fp-multi-0179,multi_floor,d3,8,7,completed,off_by_one_counting,Numeric answer off by 1 (7 vs GT 8),7

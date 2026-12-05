@@ -1,0 +1,1193 @@
+{
+  "by_cell": {
+    "blocked_door/d1": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 2252.99,
+      "not_attempted": 0,
+      "p95_latency_ms": 2252.99,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "blocked_door/d2": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 2161.05,
+      "not_attempted": 0,
+      "p95_latency_ms": 2161.05,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "blocked_door/d3": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 3672.14,
+      "not_attempted": 0,
+      "p95_latency_ms": 3672.14,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "critical_door/d1": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 10464.59,
+      "not_attempted": 0,
+      "p95_latency_ms": 10464.59,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "critical_door/d2": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 10492.22,
+      "not_attempted": 0,
+      "p95_latency_ms": 10492.22,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "critical_door/d3": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 7265.74,
+      "not_attempted": 0,
+      "p95_latency_ms": 7265.74,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "multi_floor/d1": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 1,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 3520.62,
+      "not_attempted": 0,
+      "p95_latency_ms": 3520.62,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "multi_floor/d2": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 3889.38,
+      "not_attempted": 0,
+      "p95_latency_ms": 3889.38,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "multi_floor/d3": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 6096.47,
+      "not_attempted": 0,
+      "p95_latency_ms": 6096.47,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "one_way_doors/d1": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 1,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 4686.5,
+      "not_attempted": 0,
+      "p95_latency_ms": 4686.5,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "one_way_doors/d2": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 1,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 2774.86,
+      "not_attempted": 0,
+      "p95_latency_ms": 2774.86,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "one_way_doors/d3": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 1,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 9189.97,
+      "not_attempted": 0,
+      "p95_latency_ms": 9189.97,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "reachable_rooms/d1": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 1625.36,
+      "not_attempted": 0,
+      "p95_latency_ms": 1625.36,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "reachable_rooms/d2": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 2569.08,
+      "not_attempted": 0,
+      "p95_latency_ms": 2569.08,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "reachable_rooms/d3": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 1,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 6291.79,
+      "not_attempted": 0,
+      "p95_latency_ms": 6291.79,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "shortest_route/d1": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 1,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 2495.58,
+      "not_attempted": 0,
+      "p95_latency_ms": 2495.58,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "shortest_route/d2": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 1,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 2004.49,
+      "not_attempted": 0,
+      "p95_latency_ms": 2004.49,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "shortest_route/d3": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 1,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 1,
+      "inference_errors": 0,
+      "mean_latency_ms": 4734.28,
+      "not_attempted": 0,
+      "p95_latency_ms": 4734.28,
+      "parse_failures": 0,
+      "parsed": 1,
+      "status": "ok",
+      "total": 1,
+      "wilson_ci_95": [
+        0.0,
+        0.7935
+      ]
+    }
+  },
+  "by_class": {
+    "blocked_door": {
+      "No": {
+        "accuracy": 1.0,
+        "accuracy_over_parsed": 1.0,
+        "accuracy_over_planned": 1.0,
+        "completed": 3,
+        "correct": 3,
+        "coverage": 1.0,
+        "evaluated": 3,
+        "inference_errors": 0,
+        "mean_latency_ms": 2695.39,
+        "not_attempted": 0,
+        "p95_latency_ms": 3672.14,
+        "parse_failures": 0,
+        "parsed": 3,
+        "status": "ok",
+        "total": 3,
+        "wilson_ci_95": [
+          0.4385,
+          1.0
+        ]
+      }
+    },
+    "critical_door": {
+      "count_0": {
+        "accuracy": 1.0,
+        "accuracy_over_parsed": 1.0,
+        "accuracy_over_planned": 1.0,
+        "completed": 2,
+        "correct": 2,
+        "coverage": 1.0,
+        "evaluated": 2,
+        "inference_errors": 0,
+        "mean_latency_ms": 8878.98,
+        "not_attempted": 0,
+        "p95_latency_ms": 10492.22,
+        "parse_failures": 0,
+        "parsed": 2,
+        "status": "ok",
+        "total": 2,
+        "wilson_ci_95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "count_nonzero": {
+        "accuracy": 1.0,
+        "accuracy_over_parsed": 1.0,
+        "accuracy_over_planned": 1.0,
+        "completed": 1,
+        "correct": 1,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 10464.59,
+        "not_attempted": 0,
+        "p95_latency_ms": 10464.59,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.2065,
+          1.0
+        ]
+      }
+    },
+    "multi_floor": {
+      "6": {
+        "accuracy": 1.0,
+        "accuracy_over_parsed": 1.0,
+        "accuracy_over_planned": 1.0,
+        "completed": 1,
+        "correct": 1,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 6096.47,
+        "not_attempted": 0,
+        "p95_latency_ms": 6096.47,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "7": {
+        "accuracy": 0.5,
+        "accuracy_over_parsed": 0.5,
+        "accuracy_over_planned": 0.5,
+        "completed": 2,
+        "correct": 1,
+        "coverage": 1.0,
+        "evaluated": 2,
+        "inference_errors": 0,
+        "mean_latency_ms": 3705.0,
+        "not_attempted": 0,
+        "p95_latency_ms": 3889.38,
+        "parse_failures": 0,
+        "parsed": 2,
+        "status": "ok",
+        "total": 2,
+        "wilson_ci_95": [
+          0.0945,
+          0.9055
+        ]
+      }
+    },
+    "one_way_doors": {
+      "finite_route": {
+        "accuracy": 0.0,
+        "accuracy_over_parsed": 0.0,
+        "accuracy_over_planned": 0.0,
+        "completed": 3,
+        "correct": 0,
+        "coverage": 1.0,
+        "evaluated": 3,
+        "inference_errors": 0,
+        "mean_latency_ms": 5550.44,
+        "not_attempted": 0,
+        "p95_latency_ms": 9189.97,
+        "parse_failures": 0,
+        "parsed": 3,
+        "status": "ok",
+        "total": 3,
+        "wilson_ci_95": [
+          0.0,
+          0.5615
+        ]
+      }
+    },
+    "reachable_rooms": {
+      "1": {
+        "accuracy": 1.0,
+        "accuracy_over_parsed": 1.0,
+        "accuracy_over_planned": 1.0,
+        "completed": 1,
+        "correct": 1,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 1625.36,
+        "not_attempted": 0,
+        "p95_latency_ms": 1625.36,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "12": {
+        "accuracy": 0.0,
+        "accuracy_over_parsed": 0.0,
+        "accuracy_over_planned": 0.0,
+        "completed": 1,
+        "correct": 0,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 6291.79,
+        "not_attempted": 0,
+        "p95_latency_ms": 6291.79,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "2": {
+        "accuracy": 1.0,
+        "accuracy_over_parsed": 1.0,
+        "accuracy_over_planned": 1.0,
+        "completed": 1,
+        "correct": 1,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 2569.08,
+        "not_attempted": 0,
+        "p95_latency_ms": 2569.08,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.2065,
+          1.0
+        ]
+      }
+    },
+    "shortest_route": {
+      "3": {
+        "accuracy": 1.0,
+        "accuracy_over_parsed": 1.0,
+        "accuracy_over_planned": 1.0,
+        "completed": 1,
+        "correct": 1,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 2004.49,
+        "not_attempted": 0,
+        "p95_latency_ms": 2004.49,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "4": {
+        "accuracy": 0.0,
+        "accuracy_over_parsed": 0.0,
+        "accuracy_over_planned": 0.0,
+        "completed": 1,
+        "correct": 0,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 4734.28,
+        "not_attempted": 0,
+        "p95_latency_ms": 4734.28,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "5": {
+        "accuracy": 0.0,
+        "accuracy_over_parsed": 0.0,
+        "accuracy_over_planned": 0.0,
+        "completed": 1,
+        "correct": 0,
+        "coverage": 1.0,
+        "evaluated": 1,
+        "inference_errors": 0,
+        "mean_latency_ms": 2495.58,
+        "not_attempted": 0,
+        "p95_latency_ms": 2495.58,
+        "parse_failures": 0,
+        "parsed": 1,
+        "status": "ok",
+        "total": 1,
+        "wilson_ci_95": [
+          0.0,
+          0.7935
+        ]
+      }
+    }
+  },
+  "by_difficulty": {
+    "d1": {
+      "accuracy": 0.5,
+      "accuracy_over_parsed": 0.5,
+      "accuracy_over_planned": 0.5,
+      "completed": 6,
+      "correct": 3,
+      "coverage": 1.0,
+      "evaluated": 6,
+      "inference_errors": 0,
+      "mean_latency_ms": 4174.27,
+      "not_attempted": 0,
+      "p95_latency_ms": 10464.59,
+      "parse_failures": 0,
+      "parsed": 6,
+      "status": "ok",
+      "total": 6,
+      "wilson_ci_95": [
+        0.1876,
+        0.8124
+      ]
+    },
+    "d2": {
+      "accuracy": 0.8333,
+      "accuracy_over_parsed": 0.8333,
+      "accuracy_over_planned": 0.8333,
+      "completed": 6,
+      "correct": 5,
+      "coverage": 1.0,
+      "evaluated": 6,
+      "inference_errors": 0,
+      "mean_latency_ms": 3981.85,
+      "not_attempted": 0,
+      "p95_latency_ms": 10492.22,
+      "parse_failures": 0,
+      "parsed": 6,
+      "status": "ok",
+      "total": 6,
+      "wilson_ci_95": [
+        0.4365,
+        0.9699
+      ]
+    },
+    "d3": {
+      "accuracy": 0.5,
+      "accuracy_over_parsed": 0.5,
+      "accuracy_over_planned": 0.5,
+      "completed": 6,
+      "correct": 3,
+      "coverage": 1.0,
+      "evaluated": 6,
+      "inference_errors": 0,
+      "mean_latency_ms": 6208.4,
+      "not_attempted": 0,
+      "p95_latency_ms": 9189.97,
+      "parse_failures": 0,
+      "parsed": 6,
+      "status": "ok",
+      "total": 6,
+      "wilson_ci_95": [
+        0.1876,
+        0.8124
+      ]
+    }
+  },
+  "by_task_type": {
+    "blocked_door": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 3,
+      "correct": 3,
+      "coverage": 1.0,
+      "evaluated": 3,
+      "inference_errors": 0,
+      "majority_baseline": {
+        "accuracy": 1.0,
+        "correct": 3,
+        "majority_class": "No",
+        "total": 3,
+        "wilson_ci_95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "mean_latency_ms": 2695.39,
+      "not_attempted": 0,
+      "p95_latency_ms": 3672.14,
+      "parse_failures": 0,
+      "parsed": 3,
+      "status": "ok",
+      "total": 3,
+      "wilson_ci_95": [
+        0.4385,
+        1.0
+      ]
+    },
+    "critical_door": {
+      "accuracy": 1.0,
+      "accuracy_over_parsed": 1.0,
+      "accuracy_over_planned": 1.0,
+      "completed": 3,
+      "correct": 3,
+      "coverage": 1.0,
+      "evaluated": 3,
+      "inference_errors": 0,
+      "majority_baseline": {
+        "accuracy": 0.6667,
+        "correct": 2,
+        "majority_class": "0",
+        "total": 3,
+        "wilson_ci_95": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "mean_latency_ms": 9407.52,
+      "not_attempted": 0,
+      "p95_latency_ms": 10492.22,
+      "parse_failures": 0,
+      "parsed": 3,
+      "status": "ok",
+      "total": 3,
+      "wilson_ci_95": [
+        0.4385,
+        1.0
+      ]
+    },
+    "multi_floor": {
+      "accuracy": 0.6667,
+      "accuracy_over_parsed": 0.6667,
+      "accuracy_over_planned": 0.6667,
+      "completed": 3,
+      "correct": 2,
+      "coverage": 1.0,
+      "evaluated": 3,
+      "inference_errors": 0,
+      "majority_baseline": {
+        "accuracy": 0.6667,
+        "correct": 2,
+        "majority_class": "7",
+        "total": 3,
+        "wilson_ci_95": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "mean_latency_ms": 4502.16,
+      "not_attempted": 0,
+      "p95_latency_ms": 6096.47,
+      "parse_failures": 0,
+      "parsed": 3,
+      "status": "ok",
+      "total": 3,
+      "wilson_ci_95": [
+        0.2077,
+        0.9385
+      ]
+    },
+    "one_way_doors": {
+      "accuracy": 0.0,
+      "accuracy_over_parsed": 0.0,
+      "accuracy_over_planned": 0.0,
+      "completed": 3,
+      "correct": 0,
+      "coverage": 1.0,
+      "evaluated": 3,
+      "inference_errors": 0,
+      "majority_baseline": {
+        "accuracy": 0.6667,
+        "correct": 2,
+        "majority_class": "4",
+        "total": 3,
+        "wilson_ci_95": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "mean_latency_ms": 5550.44,
+      "not_attempted": 0,
+      "p95_latency_ms": 9189.97,
+      "parse_failures": 0,
+      "parsed": 3,
+      "status": "ok",
+      "total": 3,
+      "wilson_ci_95": [
+        0.0,
+        0.5615
+      ]
+    },
+    "reachable_rooms": {
+      "accuracy": 0.6667,
+      "accuracy_over_parsed": 0.6667,
+      "accuracy_over_planned": 0.6667,
+      "completed": 3,
+      "correct": 2,
+      "coverage": 1.0,
+      "evaluated": 3,
+      "inference_errors": 0,
+      "majority_baseline": {
+        "accuracy": 0.3333,
+        "correct": 1,
+        "majority_class": "1",
+        "total": 3,
+        "wilson_ci_95": [
+          0.0615,
+          0.7923
+        ]
+      },
+      "mean_latency_ms": 3495.41,
+      "not_attempted": 0,
+      "p95_latency_ms": 6291.79,
+      "parse_failures": 0,
+      "parsed": 3,
+      "status": "ok",
+      "total": 3,
+      "wilson_ci_95": [
+        0.2077,
+        0.9385
+      ]
+    },
+    "shortest_route": {
+      "accuracy": 0.3333,
+      "accuracy_over_parsed": 0.3333,
+      "accuracy_over_planned": 0.3333,
+      "completed": 3,
+      "correct": 1,
+      "coverage": 1.0,
+      "evaluated": 3,
+      "inference_errors": 0,
+      "majority_baseline": {
+        "accuracy": 0.3333,
+        "correct": 1,
+        "majority_class": "5",
+        "total": 3,
+        "wilson_ci_95": [
+          0.0615,
+          0.7923
+        ]
+      },
+      "mean_latency_ms": 3078.12,
+      "not_attempted": 0,
+      "p95_latency_ms": 4734.28,
+      "parse_failures": 0,
+      "parsed": 3,
+      "status": "ok",
+      "total": 3,
+      "wilson_ci_95": [
+        0.0615,
+        0.7923
+      ]
+    }
+  },
+  "overall": {
+    "accuracy": 0.6111,
+    "accuracy_over_parsed": 0.6111,
+    "accuracy_over_planned": 0.6111,
+    "completed": 18,
+    "correct": 11,
+    "coverage": 1.0,
+    "evaluated": 18,
+    "inference_errors": 0,
+    "mean_latency_ms": 4788.17,
+    "not_attempted": 0,
+    "p95_latency_ms": 10492.22,
+    "parse_failures": 0,
+    "parsed": 18,
+    "status": "ok",
+    "total": 18,
+    "wilson_ci_95": [
+      0.3862,
+      0.7969
+    ]
+  },
+  "records": [
+    {
+      "difficulty": 1,
+      "ground_truth": 5,
+      "inference_error": null,
+      "is_correct": false,
+      "latency_ms": 2495.58,
+      "parse_ok": true,
+      "predicted": 4,
+      "state": "completed",
+      "task_id": "fp-route-0001",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth": 3,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 2004.49,
+      "parse_ok": true,
+      "predicted": 3,
+      "state": "completed",
+      "task_id": "fp-route-0011",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth": 4,
+      "inference_error": null,
+      "is_correct": false,
+      "latency_ms": 4734.28,
+      "parse_ok": true,
+      "predicted": 3,
+      "state": "completed",
+      "task_id": "fp-route-0021",
+      "task_type": "shortest_route"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth": "No",
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 2252.99,
+      "parse_ok": true,
+      "predicted": "No",
+      "state": "completed",
+      "task_id": "fp-block-0031",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth": "No",
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 2161.05,
+      "parse_ok": true,
+      "predicted": "No",
+      "state": "completed",
+      "task_id": "fp-block-0041",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth": "No",
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 3672.14,
+      "parse_ok": true,
+      "predicted": "No",
+      "state": "completed",
+      "task_id": "fp-block-0051",
+      "task_type": "blocked_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth": 3,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 10464.59,
+      "parse_ok": true,
+      "predicted": 3,
+      "state": "completed",
+      "task_id": "fp-crit-0061",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth": 0,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 10492.22,
+      "parse_ok": true,
+      "predicted": 0,
+      "state": "completed",
+      "task_id": "fp-crit-0071",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth": 0,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 7265.74,
+      "parse_ok": true,
+      "predicted": 0,
+      "state": "completed",
+      "task_id": "fp-crit-0081",
+      "task_type": "critical_door"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth": 1,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 1625.36,
+      "parse_ok": true,
+      "predicted": 1,
+      "state": "completed",
+      "task_id": "fp-reach-0091",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth": 2,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 2569.08,
+      "parse_ok": true,
+      "predicted": 2,
+      "state": "completed",
+      "task_id": "fp-reach-0101",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth": 12,
+      "inference_error": null,
+      "is_correct": false,
+      "latency_ms": 6291.79,
+      "parse_ok": true,
+      "predicted": 11,
+      "state": "completed",
+      "task_id": "fp-reach-0111",
+      "task_type": "reachable_rooms"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth": 4,
+      "inference_error": null,
+      "is_correct": false,
+      "latency_ms": 4686.5,
+      "parse_ok": true,
+      "predicted": 3,
+      "state": "completed",
+      "task_id": "fp-oneway-0121",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth": 4,
+      "inference_error": null,
+      "is_correct": false,
+      "latency_ms": 2774.86,
+      "parse_ok": true,
+      "predicted": 3,
+      "state": "completed",
+      "task_id": "fp-oneway-0131",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth": 5,
+      "inference_error": null,
+      "is_correct": false,
+      "latency_ms": 9189.97,
+      "parse_ok": true,
+      "predicted": 3,
+      "state": "completed",
+      "task_id": "fp-oneway-0141",
+      "task_type": "one_way_doors"
+    },
+    {
+      "difficulty": 1,
+      "ground_truth": 7,
+      "inference_error": null,
+      "is_correct": false,
+      "latency_ms": 3520.62,
+      "parse_ok": true,
+      "predicted": 8,
+      "state": "completed",
+      "task_id": "fp-multi-0151",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 2,
+      "ground_truth": 7,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 3889.38,
+      "parse_ok": true,
+      "predicted": 7,
+      "state": "completed",
+      "task_id": "fp-multi-0161",
+      "task_type": "multi_floor"
+    },
+    {
+      "difficulty": 3,
+      "ground_truth": 6,
+      "inference_error": null,
+      "is_correct": true,
+      "latency_ms": 6096.47,
+      "parse_ok": true,
+      "predicted": 6,
+      "state": "completed",
+      "task_id": "fp-multi-0171",
+      "task_type": "multi_floor"
+    }
+  ],
+  "run_manifest": {
+    "condition": "image_question",
+    "dataset_dir": "tasks\\confirm_v1",
+    "dry_run": false,
+    "inference_settings": {
+      "max_output_tokens": 4096,
+      "max_retries": 2,
+      "seed": 42,
+      "temperature": 0.0,
+      "thinking_level": "LOW",
+      "timeout_seconds": 90.0
+    },
+    "manifest_json_sha256": "65b67dc919c533c708a50b1f369fa4de25edd7814f9eb818015f2255a7d8359f",
+    "model": "gemini-3.5-flash-lite",
+    "one_per_type": false,
+    "provider": "gemini",
+    "score_only": false,
+    "sdk": "google-genai",
+    "sdk_version": "google-genai/1.75.0",
+    "selection_meta": null,
+    "stratified_18": true,
+    "system_instruction": "You are evaluating a floor-plan evacuation diagram. Read the diagram, its legend, room labels, door labels (D#), exits (E#), staircases (S#), blocked doors, and one-way arrows carefully. Follow the exact output format requested in the question.",
+    "system_instruction_sha256": "d5485237da1b96c0082480027add760a741190cfd5ee23ef5f80cd144cf36aaa",
+    "task_count": 18,
+    "task_ids": [
+      "fp-route-0001",
+      "fp-route-0011",
+      "fp-route-0021",
+      "fp-block-0031",
+      "fp-block-0041",
+      "fp-block-0051",
+      "fp-crit-0061",
+      "fp-crit-0071",
+      "fp-crit-0081",
+      "fp-reach-0091",
+      "fp-reach-0101",
+      "fp-reach-0111",
+      "fp-oneway-0121",
+      "fp-oneway-0131",
+      "fp-oneway-0141",
+      "fp-multi-0151",
+      "fp-multi-0161",
+      "fp-multi-0171"
+    ],
+    "tasks_jsonl_sha256": "b40b841482946ca62af4a38ef7e0b3cc2e0ccfa4a17e4ef72ed5e9e1f4e49de7",
+    "timestamp_utc": "2026-11-28T13:41:54.303543+00:00"
+  },
+  "usage": {
+    "candidates_tokens": 6267,
+    "prompt_tokens": 21459,
+    "thoughts_tokens": 13262,
+    "total_tokens": 40988
+  }
+}

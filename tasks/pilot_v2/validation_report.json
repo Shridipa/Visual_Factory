@@ -1,0 +1,298 @@
+{
+  "answer_distributions": {
+    "blocked_door": {
+      "No": 15,
+      "Yes": 15
+    },
+    "critical_door": {
+      "0": 14,
+      "2": 8,
+      "4": 1,
+      "D1": 1,
+      "D11": 1,
+      "D3": 1,
+      "D4": 2,
+      "D5": 1,
+      "D8": 1
+    },
+    "multi_floor": {
+      "3": 1,
+      "4": 6,
+      "5": 4,
+      "6": 13,
+      "7": 4,
+      "8": 2
+    },
+    "one_way_doors": {
+      "-1": 12,
+      "3": 3,
+      "4": 5,
+      "5": 6,
+      "6": 3,
+      "8": 1
+    },
+    "reachable_rooms": {
+      "1": 2,
+      "10": 1,
+      "11": 3,
+      "2": 5,
+      "3": 6,
+      "4": 2,
+      "5": 5,
+      "7": 3,
+      "8": 2,
+      "9": 1
+    },
+    "shortest_route": {
+      "2": 6,
+      "3": 9,
+      "4": 7,
+      "5": 4,
+      "6": 3,
+      "8": 1
+    }
+  },
+  "artifacts": [
+    {
+      "bytes": 1243617,
+      "path": "tasks.jsonl",
+      "sha256": "873cb5b2804e89100a29238ba1f0fddfb3ad396418dcdd2b3095e31519f39d49"
+    },
+    {
+      "bytes": 0,
+      "path": "rejections.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6173,
+      "path": "candidate_rejections.jsonl",
+      "sha256": "686295344ea13dd1538d0d567148f93096d94f12d34d89399cd2daf64d2e1e93"
+    },
+    {
+      "bytes": 6252,
+      "path": "review_queue.jsonl",
+      "sha256": "7f91a9c1837218de6522f1a6ffe57f09d80069c446cd60f94f7dd728ddbb8dc2"
+    }
+  ],
+  "config": {
+    "base_seed": 20261124,
+    "dataset": "pilot_v2",
+    "difficulties": [
+      1,
+      2,
+      3
+    ],
+    "max_attempts_per_task": 60,
+    "per_cell": 10,
+    "task_types": [
+      "shortest_route",
+      "blocked_door",
+      "critical_door",
+      "reachable_rooms",
+      "one_way_doors",
+      "multi_floor"
+    ],
+    "version": "2.0.0"
+  },
+  "counts": {
+    "attempted": 180,
+    "by_cell": {
+      "blocked_door/d1": 10,
+      "blocked_door/d2": 10,
+      "blocked_door/d3": 10,
+      "critical_door/d1": 10,
+      "critical_door/d2": 10,
+      "critical_door/d3": 10,
+      "multi_floor/d1": 10,
+      "multi_floor/d2": 10,
+      "multi_floor/d3": 10,
+      "one_way_doors/d1": 10,
+      "one_way_doors/d2": 10,
+      "one_way_doors/d3": 10,
+      "reachable_rooms/d1": 10,
+      "reachable_rooms/d2": 10,
+      "reachable_rooms/d3": 10,
+      "shortest_route/d1": 10,
+      "shortest_route/d2": 10,
+      "shortest_route/d3": 10
+    },
+    "by_difficulty": {
+      "d1": 60,
+      "d2": 60,
+      "d3": 60
+    },
+    "by_task_type": {
+      "blocked_door": 30,
+      "critical_door": 30,
+      "multi_floor": 30,
+      "one_way_doors": 30,
+      "reachable_rooms": 30,
+      "shortest_route": 30
+    },
+    "complete_cells": 18,
+    "rejected": 0,
+    "target": 180,
+    "valid": 180
+  },
+  "dataset": "pilot_v2",
+  "determinism": {
+    "checked": 6,
+    "details": [
+      {
+        "detail": "",
+        "id": "fp-route-0001",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "id": "fp-block-0031",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "id": "fp-crit-0061",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "id": "fp-reach-0091",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "id": "fp-oneway-0121",
+        "passed": true
+      },
+      {
+        "detail": "",
+        "id": "fp-multi-0151",
+        "passed": true
+      }
+    ],
+    "passed": 6
+  },
+  "difficulty": {
+    "configured": {
+      "1": {
+        "blocked_doors": 0,
+        "contrast": 1.0,
+        "distractors": 1,
+        "extra_doors": 0,
+        "extra_stairs": 0,
+        "floors": 1,
+        "grid_height": 18,
+        "grid_width": 24,
+        "label_noise": 0.0,
+        "one_way": 0,
+        "rooms": 6,
+        "rotation": 0
+      },
+      "2": {
+        "blocked_doors": 1,
+        "contrast": 0.95,
+        "distractors": 3,
+        "extra_doors": 2,
+        "extra_stairs": 0,
+        "floors": 1,
+        "grid_height": 22,
+        "grid_width": 30,
+        "label_noise": 0.25,
+        "one_way": 1,
+        "rooms": 9,
+        "rotation": 0
+      },
+      "3": {
+        "blocked_doors": 2,
+        "contrast": 0.9,
+        "distractors": 5,
+        "extra_doors": 4,
+        "extra_stairs": 1,
+        "floors": 1,
+        "grid_height": 26,
+        "grid_width": 36,
+        "label_noise": 0.5,
+        "one_way": 2,
+        "rooms": 13,
+        "rotation": 0
+      }
+    },
+    "observed": {
+      "d1": {
+        "mean_blocked": 0.0,
+        "mean_doors": 7.33,
+        "mean_floors": 1.17,
+        "mean_rooms": 6.67
+      },
+      "d2": {
+        "mean_blocked": 0.67,
+        "mean_doors": 11.83,
+        "mean_floors": 1.17,
+        "mean_rooms": 9.5
+      },
+      "d3": {
+        "mean_blocked": 1.33,
+        "mean_doors": 18.0,
+        "mean_floors": 1.33,
+        "mean_rooms": 13.33
+      }
+    }
+  },
+  "gates": {
+    "1": {
+      "failed": 0,
+      "failure_reasons": {},
+      "passed": 720,
+      "tested": 720
+    },
+    "2": {
+      "failed": 0,
+      "failure_reasons": {},
+      "passed": 180,
+      "tested": 180
+    },
+    "3": {
+      "failed": 0,
+      "failure_reasons": {},
+      "passed": 900,
+      "tested": 900
+    },
+    "4": {
+      "failed": 0,
+      "failure_reasons": {},
+      "passed": 727,
+      "tested": 727
+    },
+    "5": {
+      "failed": 0,
+      "failure_reasons": {},
+      "passed": 540,
+      "tested": 540
+    }
+  },
+  "generated_at": "2026-11-26T21:01:07+00:00",
+  "generator_version": "2.0.0",
+  "output_dir": "tasks\\pilot_v2",
+  "rejections": {
+    "by_reason": {},
+    "candidates": {
+      "by_reason": {
+        "cross-floor route is too short to test floor integration": 1,
+        "exit room has a single door, unique answer would be trivial": 8,
+        "one-way constraint did not change the answer": 8,
+        "seeking finite directed route": 14,
+        "seeking severing door (No answer)": 2,
+        "seeking unreachable directed route (-1)": 24
+      },
+      "discarded": 57,
+      "log": "candidate_rejections.jsonl",
+      "slots_with_discards": 27
+    },
+    "total": 0
+  },
+  "review_queue": {
+    "count": 18,
+    "path": "review_queue.jsonl"
+  },
+  "spec_version": "1.0.0",
+  "version": "2.0.0"
+}

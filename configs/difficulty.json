@@ -51,19 +51,24 @@
       "3": { "one_way": 0 }
     },
     "blocked_door": {
-      "1": { "one_way": 0, "extra_doors": 2 },
+      "1": { "one_way": 0, "extra_doors": 1 },
       "2": { "one_way": 0, "extra_doors": 3 },
-      "3": { "one_way": 0, "extra_doors": 5 }
+      "3": { "one_way": 0, "extra_doors": 4 }
     },
     "critical_door": {
-      "1": { "one_way": 0, "blocked_doors": 0, "extra_doors": 2, "distractors": 1 },
-      "2": { "one_way": 0, "blocked_doors": 0, "extra_doors": 3 },
-      "3": { "one_way": 0, "blocked_doors": 0, "extra_doors": 5 }
+      "1": { "one_way": 0, "blocked_doors": 0, "extra_doors": 1, "distractors": 1 },
+      "2": { "one_way": 0, "blocked_doors": 0, "extra_doors": 2 },
+      "3": { "one_way": 0, "blocked_doors": 0, "extra_doors": 3 }
     },
     "reachable_rooms": {
       "1": { "one_way": 0 },
       "2": { "one_way": 0 },
       "3": { "one_way": 0 }
+    },
+    "one_way_doors": {
+      "1": { "extra_doors": 2, "blocked_doors": 0 },
+      "2": { "extra_doors": 3, "blocked_doors": 0 },
+      "3": { "extra_doors": 5, "blocked_doors": 1 }
     },
     "multi_floor": {
       "1": {
