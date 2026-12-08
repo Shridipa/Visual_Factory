@@ -26,6 +26,7 @@ COPY eval/ ./eval/
 COPY tasks/ ./tasks/
 COPY results/ ./results/
 COPY tests/ ./tests/
-COPY .env.example README.md REPORT.md AUDIT.md ./
+COPY .streamlit/ ./.streamlit/
+COPY app.py .env.example README.md REPORT.md AUDIT.md ./
 
 CMD ["python", "-m", "eval.benchmark", "demo"]

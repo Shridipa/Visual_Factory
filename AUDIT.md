@@ -83,6 +83,8 @@ Visual_Factory/
 │
 ├── configs/              Difficulty knob profiles
 ├── tests/                Automated pytest regression & integration suite
+├── app.py                Interactive 4-tab Streamlit UI (VLM tester, graphs, cloud & local LLM guides)
+├── .streamlit/           Headless server & UI theme configuration
 ├── Dockerfile            Python 3.10-slim containerized benchmark environment
 ├── .dockerignore         Container build context exclusions
 ├── .env.example          API key & local Ollama endpoint template
@@ -619,6 +621,9 @@ Without the image, qwen3-vl defaults to common priors (`3`: 44×, `-1`: 30×, `0
 ## 14. CLI Reference
 
 ```bash
+# Launch interactive 4-tab Streamlit UI
+streamlit run app.py
+
 # Instant demo — 3 tasks, SHA-256 verified, case-study figure
 python -m eval.benchmark demo --render-figure
 python -m eval.benchmark demo --live-ollama
