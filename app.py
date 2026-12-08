@@ -4,6 +4,7 @@ import base64
 import copy
 import html
 import json
+import random
 import re
 import tempfile
 import time
@@ -35,7 +36,14 @@ from eval.run_eval import _select_one_per_type, _select_stratified_18
 from factory.dataset import build_task, load_tasks, sha256_hex
 from factory.difficulty import load_difficulty_config, resolve_knobs
 from factory.generators import RejectTask
-from factory.spec import TASK_TYPES
+from factory.solvers import solve as solve_primary
+from factory.spec import TASK_TYPES, SceneSpec
+from factory.templates import (
+    AnswerFormatError,
+    answer_type_for,
+    format_answer,
+    render_question,
+)
 
 ROOT = Path(__file__).resolve().parent
 CONFIRM_DIR = ROOT / "tasks" / "confirm_v1"
@@ -411,6 +419,89 @@ def _run_external_vlm_call(*, provider: str, api_key: str, model: str, endpoint_
         return res
 
 
+def _markdown_to_plain_english(text: str | None) -> str:
+    """Frontend-only formatter converting raw Markdown model output into clean natural English."""
+    if not text or not text.strip():
+        return ""
+    cleaned = re.sub(r"```[a-zA-Z]*\n?", "", text).replace("```", "")
+    lines_out: list[str] = []
+    for raw_line in cleaned.splitlines():
+        line = raw_line.strip()
+        if not line:
+            if lines_out and lines_out[-1] != "":
+                lines_out.append("")
+            continue
+        line = re.sub(r"^#{1,6}\s*", "", line)
+        line = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1 (\2)", line)
+        line = re.sub(r"\*\*([^*]+)\*\*", r"\1", line)
+        line = re.sub(r"__([^_]+)__", r"\1", line)
+        line = re.sub(r"(?<!\w)\*([^*]+)\*(?!\w)", r"\1", line)
+        line = line.replace("`", "")
+        line = re.sub(r"^\s*[-*+]\s+", "• ", line)
+        line = line.replace("->", "to").replace("→", "to")
+        lines_out.append(re.sub(r"\s{2,}", " ", line).strip())
+    return "\n".join(lines_out).strip()
+
+
+def _randomize_question_for_spec(rec: dict[str, Any], spec: SceneSpec, prev_q: str) -> tuple[str, Any, str]:
+    """Sample a fresh valid question & ground-truth answer over the current SceneSpec."""
+    task_type = str(rec["task_type"])
+    rng = random.Random()
+    ex_lbl = spec.exit_labels[0]
+    room_pool = [r for r in spec.rooms if not any(d.kind == "exit" and d.a_room == r.id for d in spec.doors)] or list(spec.rooms)
+    if task_type == "multi_floor" and len(spec.floors) > 1:
+        top_floor = max(f.index for f in spec.floors)
+        upper = [r for r in room_pool if r.floor == top_floor]
+        if upper:
+            room_pool = upper
+
+    candidates: list[tuple[str, Any, str]] = []
+    for _ in range(16):
+        sr = rng.choice(room_pool).id
+        q: dict[str, Any] = {"start_room": sr}
+        if task_type in ("shortest_route", "one_way_doors", "multi_floor"):
+            q["exit_label"] = ex_lbl
+        elif task_type == "reachable_rooms":
+            q["max_transitions"] = rng.randint(1, min(4, max(1, len(spec.rooms) - 1)))
+        elif task_type == "blocked_door":
+            open_int = [d.id for d in spec.doors if d.kind == "internal" and d.state == "open"]
+            if not open_int:
+                continue
+            q["exit_label"] = ex_lbl
+            q["door_id"] = rng.choice(open_int)
+        elif task_type == "critical_door":
+            q["exit_label"] = ex_lbl
+            q["mode"] = "count"
+        try:
+            prim = solve_primary(spec, task_type, q)
+            if task_type in ("shortest_route", "multi_floor") and isinstance(prim, int) and prim < 0:
+                continue
+            ans = format_answer(task_type, prim, q)
+            atype = answer_type_for(task_type, q)
+            q_text = render_question(task_type, spec, q, rng)
+            candidates.append((q_text, ans, atype))
+            if q_text != prev_q:
+                return q_text, ans, atype
+        except (ValueError, AnswerFormatError, KeyError):
+            continue
+    if candidates:
+        return candidates[0]
+    fallback_q = render_question(task_type, spec, dict(rec["query"]), rng)
+    return fallback_q, rec["answer"], rec["answer_type"]
+
+
+def _on_opt2_test_click() -> None:
+    o2 = st.session_state.get("opt2_data") or {}
+    rec, spec = o2.get("rec"), o2.get("spec")
+    if rec is None or spec is None:
+        return
+    new_q, new_ans, new_atype = _randomize_question_for_spec(rec, spec, st.session_state.get("opt2_question_box", ""))
+    st.session_state["opt2_question_box"] = new_q
+    st.session_state["opt2_active_answer"] = new_ans
+    st.session_state["opt2_active_answer_type"] = new_atype
+    st.session_state["opt2_run_pending"] = True
+
+
 def _summarize_batch_results(provider: str, model: str, rows: list[dict[str, Any]], stopped_reason: str | None) -> dict[str, Any]:
     eval_n = sum(1 for r in rows if r["error"] is None)
     correct_n = sum(1 for r in rows if r["correct"])
@@ -582,6 +673,9 @@ def _render_tab_test_llm() -> None:
                 rec, spec, payload = build_task(task_type=task_type, difficulty=difficulty, seed=seed, scene_id=f"custom-{task_type[:4]}-{seed}", difficulty_config=cfg_run)
                 st.session_state["opt2_data"] = {"rec": rec, "spec": spec, "payload": payload, "error": None}
                 st.session_state["opt2_sig"] = cache_sig
+                st.session_state["opt2_question_box"] = rec["question"]
+                st.session_state["opt2_active_answer"] = rec["answer"]
+                st.session_state["opt2_active_answer_type"] = rec["answer_type"]
             except RejectTask as exc:
                 st.session_state["opt2_data"] = {"rec": None, "spec": None, "payload": None, "error": str(exc)}
                 st.session_state["opt2_sig"] = cache_sig
@@ -592,25 +686,32 @@ def _render_tab_test_llm() -> None:
                 st.error(f"Generator rejected incompatible knob combination: {o2['error']}")
             else:
                 rec = o2["rec"]
-                st.image(o2["payload"], caption=f"{rec['id']} · {rec['task_type']} (d{rec['difficulty']}, seed={rec['seed']}) · True NetworkX Answer: {rec['answer']}", width="stretch")
-                st.info(f"**Question sent to model:** {rec['question']}")
+                active_ans = st.session_state.get("opt2_active_answer", rec["answer"])
+                active_atype = st.session_state.get("opt2_active_answer_type", rec["answer_type"])
+                st.image(o2["payload"], caption=f"{rec['id']} · {rec['task_type']} (d{rec['difficulty']}, seed={rec['seed']}) · True NetworkX Answer: {active_ans}", width="stretch")
+                st.session_state.setdefault("opt2_question_box", rec["question"])
+                active_q = st.text_area("Question sent to model", height=95, key="opt2_question_box")
+
                 if "opt2_out_box" not in st.session_state:
                     st.session_state["opt2_out_box"] = "Click 'Test Model on This Floor Plan' above to inspect the model response here."
-                if st.button("Test Model on This Floor Plan", type="primary", width="stretch", key="btn_opt2_test"):
+                st.button("Test Model on This Floor Plan", type="primary", width="stretch", key="btn_opt2_test", on_click=_on_opt2_test_click)
+
+                if st.session_state.pop("opt2_run_pending", False):
                     try:
-                        res = _run_external_vlm_call(provider=eff_provider, api_key=api_key, model=model_id, endpoint_url=endpoint_url, task_id=rec["id"], task_type=rec["task_type"], difficulty=rec["difficulty"], question=rec["question"], answer_type=rec["answer_type"], image_bytes=o2["payload"])
+                        res = _run_external_vlm_call(provider=eff_provider, api_key=api_key, model=model_id, endpoint_url=endpoint_url, task_id=rec["id"], task_type=rec["task_type"], difficulty=rec["difficulty"], question=active_q, answer_type=active_atype, image_bytes=o2["payload"])
                         if res.error:
                             st.session_state["opt2_out_box"] = f"Provider Error: {res.error}\nLatency: {res.latency_ms} ms"
                         else:
-                            p_val, p_ok, p_err, p_mode = parse_vlm_json_output(res.raw_text, rec["answer_type"], rec["task_type"])
-                            match = bool(p_ok and str(p_val).strip().lower() == str(rec["answer"]).strip().lower())
+                            p_val, p_ok, p_err, p_mode = parse_vlm_json_output(res.raw_text, active_atype, rec["task_type"])
+                            match = bool(p_ok and str(p_val).strip().lower() == str(active_ans).strip().lower())
+                            formatted_english = _markdown_to_plain_english(res.raw_text)
                             st.session_state["opt2_out_box"] = (
                                 f"Provider / Model : {eff_provider} ({model_id})\n"
                                 f"Parsed Answer    : {p_val} (mode={p_mode}, ok={p_ok}, err={p_err})\n"
-                                f"NetworkX Truth   : {rec['answer']}\n"
+                                f"NetworkX Truth   : {active_ans}\n"
                                 f"Exact Match      : {match}\n"
-                                f"Latency          : {res.latency_ms} ms\n"
-                                f"--- Raw Model Output ---\n{res.raw_text}"
+                                f"Latency          : {res.latency_ms} ms\n\n"
+                                f"Model Explanation:\n{formatted_english}"
                             )
                     except (RuntimeError, ValueError, OSError, httpx.HTTPError) as exc:
                         st.session_state["opt2_out_box"] = f"Setup Error: {exc}"
