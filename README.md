@@ -28,7 +28,7 @@ python -m eval.benchmark analyze
 ### Interactive Web App (Local & Streamlit Cloud)
 
 ```bash
-# Launch interactive 5-tab dashboard locally (auto-detects local Ollama at 127.0.0.1:11434)
+# Launch interactive 4-tab UI locally (Test VLM, Benchmark Graphs, Cloud Guide, Local LLM Guide)
 streamlit run app.py
 ```
 
@@ -95,7 +95,7 @@ tasks/confirm_v1/          180 frozen held-out confirmation tasks (0 duplicates 
 results/m3_11/             Separated doorway ROI + integrity gate results (180/180 dev, 178/180 confirm)
 results/m4_multi_model/    Multi-model evaluation, knob sensitivity CSVs, diagnosed failures, figures (fig1–fig5)
 tests/                     Automated regression, geometry, solver, blinded client, M3.11, M4, and demo tests
-app.py / .streamlit/       Interactive 5-tab Streamlit web app (studio, benchmarks, M3.11 X-ray, live mutation & tests)
+app.py / .streamlit/       Interactive 4-tab Streamlit UI (VLM tester + custom floor plans, graphs, cloud & local setup guides)
 Dockerfile / .dockerignore Containerized Python 3.10 environment and build exclusions
 requirements.txt           Minimum tested Python package bounds (Python 3.10+)
 .env.example               Environment variable template for optional cloud VLM keys & Ollama URL
