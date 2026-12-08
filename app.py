@@ -10,6 +10,7 @@ import tempfile
 import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 import pandas as pd
@@ -379,6 +380,101 @@ def _call_openai_style_chat(*, endpoint_url: str, api_key: str, model: str, ques
         return InferenceResult(raw_text=None, latency_ms=round((time.perf_counter() - t0) * 1000.0, 2), attempts=1, error=f"{type(exc).__name__}: {exc}")
 
 
+def _normalize_endpoint_url(endpoint_url: str, default_url: str, *, for_ollama: bool = False) -> str:
+    url = (endpoint_url or "").strip() or default_url
+    if "://" not in url:
+        url = f"http://{url}"
+    url = url.rstrip("/")
+    if for_ollama:
+        for suffix in ("/api/chat", "/api/tags", "/api/generate", "/api", "/v1"):
+            if url.lower().endswith(suffix):
+                url = url[: -len(suffix)].rstrip("/")
+                break
+    return url
+
+
+def _is_loopback_url(url: str) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return host in ("127.0.0.1", "localhost", "::1")
+
+
+def _resolve_ollama_base_url(endpoint_url: str) -> str:
+    base = _normalize_endpoint_url(endpoint_url, DEFAULT_OLLAMA_BASE_URL, for_ollama=True)
+    candidates = [base]
+    if base == "http://127.0.0.1:11434":
+        candidates.append("http://localhost:11434")
+    elif base == "http://localhost:11434":
+        candidates.append("http://127.0.0.1:11434")
+    for cand in candidates:
+        try:
+            r = httpx.get(f"{cand}/api/tags", timeout=0.6)
+            if r.status_code == 200:
+                return cand
+        except (httpx.HTTPError, OSError):
+            continue
+    return base
+
+
+def _probe_local_endpoint(eff_provider: str, endpoint_url: str) -> tuple[bool, list[str], str]:
+    if eff_provider == "Local Ollama (http://127.0.0.1:11434)":
+        base = _resolve_ollama_base_url(endpoint_url)
+        try:
+            r = httpx.get(f"{base}/api/tags", timeout=0.8)
+            if r.status_code == 200:
+                models = [str(m.get("name") or m.get("model") or "") for m in (r.json() or {}).get("models") or []]
+                return True, [m for m in models if m], base
+        except (httpx.HTTPError, ValueError, OSError):
+            pass
+        return False, [], base
+
+    base = _normalize_endpoint_url(endpoint_url, "http://127.0.0.1:8080/v1", for_ollama=False)
+    for probe_url in (f"{base}/models", f"{base.rsplit('/v1', 1)[0]}/health"):
+        try:
+            r = httpx.get(probe_url, timeout=0.8)
+            if r.status_code < 400:
+                models: list[str] = []
+                if probe_url.endswith("/models"):
+                    data = r.json() or {}
+                    models = [str(m.get("id") or "") for m in data.get("data") or [] if isinstance(m, dict)]
+                return True, [m for m in models if m], base
+        except (httpx.HTTPError, ValueError, OSError):
+            continue
+    return False, [], base
+
+
+def _call_ollama_http(*, base_url: str, model: str, question: str, image_bytes: bytes) -> InferenceResult:
+    b64 = base64.b64encode(image_bytes).decode("ascii")
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": SYSTEM_INSTRUCTION},
+            {"role": "user", "content": build_prompt_text(question), "images": [b64]},
+        ],
+        "stream": False,
+        "options": {"num_ctx": 8192, "num_predict": 512, "temperature": 0.0, "seed": 42},
+    }
+    t0 = time.perf_counter()
+    try:
+        resp = httpx.post(f"{base_url}/api/chat", json=payload, timeout=120.0)
+        ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        if resp.status_code >= 400:
+            return InferenceResult(raw_text=None, latency_ms=ms, attempts=1, http_status=resp.status_code, error=f"HTTP {resp.status_code}: {resp.text[:250]}")
+        data = resp.json()
+        msg = data.get("message") or {}
+        content = msg.get("content")
+        return InferenceResult(
+            raw_text=str(content) if content is not None else None,
+            latency_ms=ms,
+            attempts=1,
+            http_status=resp.status_code,
+            model_version=data.get("model") or model,
+            prompt_tokens=data.get("prompt_eval_count"),
+            candidates_tokens=data.get("eval_count"),
+        )
+    except (httpx.HTTPError, ValueError, OSError) as exc:
+        return InferenceResult(raw_text=None, latency_ms=round((time.perf_counter() - t0) * 1000.0, 2), attempts=1, error=f"{type(exc).__name__}: {exc}")
+
+
 def _run_external_vlm_call(*, provider: str, api_key: str, model: str, endpoint_url: str, task_id: str, task_type: str, difficulty: int, question: str, answer_type: str, image_bytes: bytes) -> InferenceResult:
     if provider in ("Google Gemini API", "OpenRouter API", "OpenAI / Custom OpenAI-Compatible API") and not api_key.strip():
         raise RuntimeError(f"Paste your {provider} key in the API Key field above first.")
@@ -403,17 +499,27 @@ def _run_external_vlm_call(*, provider: str, api_key: str, model: str, endpoint_
             return InferenceResult(raw_text=None, latency_ms=round((time.perf_counter() - t0) * 1000.0, 2), attempts=1, error=f"{type(exc).__name__}: {exc}")
 
     if provider in ("OpenAI / Custom OpenAI-Compatible API", "Local llama.cpp Server (http://127.0.0.1:8080/v1)"):
-        return _call_openai_style_chat(endpoint_url=endpoint_url, api_key=api_key, model=model, question=question, image_bytes=image_bytes)
+        norm_url = _normalize_endpoint_url(endpoint_url, "http://127.0.0.1:8080/v1")
+        return _call_openai_style_chat(endpoint_url=norm_url, api_key=api_key, model=model, question=question, image_bytes=image_bytes)
+
+    if provider == "Local Ollama (http://127.0.0.1:11434)":
+        resolved_ollama = _resolve_ollama_base_url(endpoint_url)
+        if not _is_loopback_url(resolved_ollama):
+            return _call_ollama_http(base_url=resolved_ollama, model=model, question=question, image_bytes=image_bytes)
+        endpoint_url = resolved_ollama
 
     with tempfile.TemporaryDirectory() as tmpdir:
         png_path = Path(tmpdir) / f"{task_id}.png"
         png_path.write_bytes(image_bytes)
         blinded = BlindedTask(id=task_id, task_type=task_type, difficulty=difficulty, image_path=png_path, image_sha256=sha256_hex(image_bytes), question=question, answer_type=answer_type)
         t0 = time.perf_counter()
-        if provider == "Google Gemini API":
-            res = GeminiEvaluator(model=model, thinking_level="LOW", temperature=0.0, seed=42, max_retries=1, api_key=api_key.strip()).infer(blinded)
-        else:
-            res = OllamaEvaluator(model=model, temperature=0.0, seed=42, num_ctx=8192, max_tokens=512, base_url=endpoint_url or DEFAULT_OLLAMA_BASE_URL, collect_ps_every_call=False).infer(blinded)
+        try:
+            if provider == "Google Gemini API":
+                res = GeminiEvaluator(model=model, thinking_level="LOW", temperature=0.0, seed=42, max_retries=1, api_key=api_key.strip()).infer(blinded)
+            else:
+                res = OllamaEvaluator(model=model, temperature=0.0, seed=42, num_ctx=8192, max_tokens=512, base_url=endpoint_url or DEFAULT_OLLAMA_BASE_URL, collect_ps_every_call=False).infer(blinded)
+        except (ValueError, httpx.HTTPError, OSError) as exc:
+            return InferenceResult(raw_text=None, latency_ms=round((time.perf_counter() - t0) * 1000.0, 2), attempts=1, error=f"{type(exc).__name__}: {exc}")
         if not res.latency_ms:
             res = InferenceResult(**{**res.__dict__, "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2)})
         return res
@@ -563,6 +669,17 @@ def _render_tab_test_llm() -> None:
         model_id = c_mod.text_input("Model Name", key="main_model_input")
         endpoint_url = c_url.text_input("Endpoint URL (if Custom / Local)", disabled=not default_url, key="main_endpoint_url")
 
+        if eff_provider in ("Local Ollama (http://127.0.0.1:11434)", "Local llama.cpp Server (http://127.0.0.1:8080/v1)"):
+            ok_conn, detected_models, resolved_url = _probe_local_endpoint(eff_provider, endpoint_url)
+            if ok_conn:
+                preview = ", ".join(detected_models[:4]) + (" ..." if len(detected_models) > 4 else "")
+                st.success(f"Connected to `{resolved_url}`" + (f" · Available models: `{preview}`" if preview else ""))
+                if detected_models and model_id.strip() and model_id.strip() not in detected_models:
+                    st.warning(f"Model `{model_id.strip()}` was not found at `{resolved_url}`. Pick one of the available models above (or run `ollama pull {model_id.strip()}`).")
+            else:
+                hint = "`ollama serve`" if "Ollama" in eff_provider else "`llama-server --host 127.0.0.1 --port 8080 ...`"
+                st.warning(f"No connection detected at `{resolved_url}`. Start your local server with {hint} on this machine (or paste a reachable tunnel URL).")
+
     mode = st.radio(
         "Choose Evaluation Option",
         ("Option 1: Test Against Our Predefined 180 Cases (JSON Parser + Summary)", "Option 2: Create Custom Floor Plan (Seed & Parameters) & Test Model"),
@@ -605,7 +722,7 @@ def _render_tab_test_llm() -> None:
                         gt_val = gt_map[bt.id]["answer"]
                         if res.error:
                             rows.append({"task_id": bt.id, "task_type": bt.task_type, "difficulty": bt.difficulty, "ground_truth": gt_val, "parsed_answer": None, "parse_ok": False, "parse_mode": "error", "correct": False, "latency_ms": res.latency_ms, "error": res.error, "raw_text": res.raw_text})
-                            if res.http_status in (401, 403, 429):
+                            if res.http_status in (401, 403, 429) or any(tok in res.error for tok in ("ConnectError", "ConnectTimeout", "WinError 10061", "Connection refused", "Refusing non-local")):
                                 stopped_reason = res.error
                                 break
                         else:
